@@ -874,18 +874,10 @@ extends Activity {
         avatarParams.bottomMargin = this.dp(14.0f);
         body.addView((View)avatar, (ViewGroup.LayoutParams)avatarParams);
         body.addView((View)this.labeledValue("NUMERO", "352 856 1235", 44), (ViewGroup.LayoutParams)this.lp(-1, 70));
-        LinearLayout surnameLine = this.row();
-        LinearLayout surname = this.column();
-        surname.addView((View)this.text("COGNOME", 14, INK, true), (ViewGroup.LayoutParams)this.lp(-1, 24));
-        surname.addView((View)this.valueBox("DE FILIPPO", 42), (ViewGroup.LayoutParams)this.lp(-1, 42));
-        surnameLine.addView((View)surname, (ViewGroup.LayoutParams)new LinearLayout.LayoutParams(0, -2, 1.2f));
-        TextView manage = this.primaryAction("GESTIONE ATTIVIT\u00c0", () -> this.navigate("organizer"));
-        LinearLayout.LayoutParams manageParams = new LinearLayout.LayoutParams(0, this.dp(42.0f), 1.0f);
-        manageParams.leftMargin = this.dp(8.0f);
-        surnameLine.addView((View)manage, (ViewGroup.LayoutParams)manageParams);
+        LinearLayout surname = this.labeledValue("COGNOME", "DE FILIPPO", 42);
         LinearLayout.LayoutParams surnameParams = this.lp(-1, 70);
         surnameParams.topMargin = this.dp(8.0f);
-        body.addView((View)surnameLine, (ViewGroup.LayoutParams)surnameParams);
+        body.addView((View)surname, (ViewGroup.LayoutParams)surnameParams);
         LinearLayout nameRow = this.labeledValue("NOME", "MARCO", 42);
         LinearLayout.LayoutParams nameParams = this.lp(-1, 70);
         nameParams.topMargin = this.dp(8.0f);
@@ -894,6 +886,7 @@ extends Activity {
         LinearLayout.LayoutParams emailParams = this.lp(-1, 70);
         emailParams.topMargin = this.dp(8.0f);
         body.addView((View)emailRow, (ViewGroup.LayoutParams)emailParams);
+        this.addProfileAction(body, "GESTIONE ATTIVIT\u00c0", PALE, TEAL, () -> this.navigate("organizer"));
         this.addProfileAction(body, "MODIFICA PROFILO", PALE, TEAL, () -> this.navigate("profile-edit"));
         this.addProfileAction(body, "ELIMINA PROFILO", -1, RED, () -> this.confirm("Eliminare il profilo?", this::showLogin));
         this.addProfileAction(body, "LOGOUT", -1, MUTED, this::showLogin);
@@ -967,6 +960,13 @@ extends Activity {
         body.addView((View)add, (ViewGroup.LayoutParams)this.lp(-1, 50));
         for (int i = 0; i < 3; ++i) {
             this.addActivityCard(body, i, true);
+            if (i == 0) {
+                View firstActivity = body.getChildAt(body.getChildCount() - 1);
+                LinearLayout.LayoutParams activityParams =
+                    (LinearLayout.LayoutParams)firstActivity.getLayoutParams();
+                activityParams.topMargin = this.dp(20.0f);
+                firstActivity.setLayoutParams(activityParams);
+            }
         }
         return this.scroll(body, 22);
     }
