@@ -29,10 +29,13 @@ package it.unisa.outly;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Context;
+import android.content.Intent;
+import android.database.Cursor;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
+import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
 import android.view.ViewGroup;
@@ -44,9 +47,12 @@ import android.widget.ScrollView;
 import android.widget.SeekBar;
 import android.widget.TextView;
 import android.widget.Toast;
+import android.provider.OpenableColumns;
 import it.unisa.outly.R;
 import java.util.ArrayDeque;
+import java.util.ArrayList;
 import java.util.Deque;
+import java.util.List;
 
 public class MainActivity
 extends Activity {
@@ -65,6 +71,17 @@ extends Activity {
     private LinearLayout bottomNavigation;
     private String currentScreen = "login";
     private final Deque<String> history = new ArrayDeque<String>();
+    private final List<ImageView> avatarViews = new ArrayList<>();
+    private Uri avatarUri;
+    private Uri organizerDocumentUri;
+    private String organizerDocumentName;
+    private TextView organizerDocumentView;
+    private int selectedAdminRequest = -1;
+    private int selectedAdminReport = -1;
+    private final boolean[] pendingAdminRequests = {true, true};
+    private final boolean[] pendingAdminReports = {true, true};
+    private String adminName = "Amministratore";
+    private String adminEmail = "admin@outly.it";
 
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -187,6 +204,7 @@ extends Activity {
         editText.setHintTextColor(Color.rgb((int)151, (int)174, (int)174));
         editText.setHint((CharSequence)hint);
         editText.setInputType(inputType);
+        editText.setTypeface(Typeface.DEFAULT);
         editText.setPadding(this.dp(14.0f), this.dp(10.0f), this.dp(14.0f), this.dp(10.0f));
         editText.setBackground((Drawable)this.shape(FIELD, BORDER, 8.0f));
         editText.setMinHeight(this.dp(height));
@@ -224,6 +242,7 @@ extends Activity {
 
     private void showLogin() {
         this.currentScreen = "login";
+        this.avatarViews.clear();
         this.root.removeAllViews();
         ScrollView page = new ScrollView((Context)this);
         page.setFillViewport(true);
@@ -232,11 +251,8 @@ extends Activity {
         TextView heading = this.text("Login", 30, INK, true);
         heading.setGravity(17);
         form.addView((View)heading, (ViewGroup.LayoutParams)this.lp(-1, 54));
-        TextView avatar = this.text("\u2659", 48, -16777216, false);
-        avatar.setGravity(17);
-        avatar.setBackground((Drawable)this.shape(PALE, BORDER, 50.0f));
-        avatar.setElevation((float)this.dp(3.0f));
-        LinearLayout.LayoutParams avatarParams = this.lp(68, 68);
+        ImageView avatar = this.avatar(48, "Immagine utente");
+        LinearLayout.LayoutParams avatarParams = this.lp(48, 48);
         avatarParams.gravity = 1;
         avatarParams.topMargin = this.dp(12.0f);
         avatarParams.bottomMargin = this.dp(28.0f);
@@ -260,15 +276,16 @@ extends Activity {
 
     private void showRegistration() {
         this.currentScreen = "registration";
+        this.avatarViews.clear();
         this.root.removeAllViews();
         ScrollView page = new ScrollView((Context)this);
         page.setFillViewport(true);
         LinearLayout form = this.column();
         form.setPadding(this.dp(32.0f), this.dp(18.0f), this.dp(32.0f), this.dp(28.0f));
-        ImageView logo = this.logo(68);
-        LinearLayout.LayoutParams logoParams = this.lp(68, 68);
-        logoParams.gravity = 1;
-        form.addView((View)logo, (ViewGroup.LayoutParams)logoParams);
+        ImageView avatar = this.avatar(48, "Immagine utente");
+        LinearLayout.LayoutParams avatarParams = this.lp(48, 48);
+        avatarParams.gravity = 1;
+        form.addView((View)avatar, (ViewGroup.LayoutParams)avatarParams);
         TextView heading = this.text("Registrazione", 28, INK, true);
         heading.setGravity(17);
         LinearLayout.LayoutParams headingParams = this.lp(-1, 62);
@@ -333,6 +350,79 @@ extends Activity {
         return image;
     }
 
+    private ImageView avatar(int size, String description) {
+        ImageView image = new ImageView((Context)this);
+        image.setImageResource(R.drawable.user_outline);
+        image.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
+        image.setPadding(this.dp(Math.max(6, size / 6)), this.dp(Math.max(6, size / 6)),
+            this.dp(Math.max(6, size / 6)), this.dp(Math.max(6, size / 6)));
+        image.setBackground((Drawable)this.shape(PALE, BORDER, size / 2.0f));
+        image.setClipToOutline(true);
+        image.setElevation((float)this.dp(2.0f));
+        image.setContentDescription((CharSequence)description);
+        if (this.avatarUri != null) {
+            image.setImageURI(this.avatarUri);
+            image.setScaleType(ImageView.ScaleType.CENTER_CROP);
+            image.setPadding(0, 0, 0, 0);
+        }
+        return image;
+    }
+
+    private ImageView editableAvatar(int size, String description) {
+        ImageView image = this.avatar(size, description);
+        image.setOnClickListener(view -> this.chooseAvatar());
+        this.avatarViews.add(image);
+        return image;
+    }
+
+    private void chooseAvatar() {
+        Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
+        intent.setType("image/*");
+        intent.addCategory(Intent.CATEGORY_OPENABLE);
+        startActivityForResult(Intent.createChooser(intent, "Scegli un'immagine profilo"), 1001);
+    }
+
+    private void chooseOrganizerDocument() {
+        Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+        intent.setType("*/*");
+        intent.addCategory(Intent.CATEGORY_OPENABLE);
+        startActivityForResult(intent, 1002);
+    }
+
+    private String displayNameFor(Uri uri) {
+        try (Cursor cursor = this.getContentResolver().query(uri,
+                new String[]{OpenableColumns.DISPLAY_NAME}, null, null, null)) {
+            if (cursor != null && cursor.moveToFirst()) {
+                int nameColumn = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME);
+                if (nameColumn >= 0) {
+                    return cursor.getString(nameColumn);
+                }
+            }
+        }
+        String path = uri.getLastPathSegment();
+        return path == null || path.isEmpty() ? "Documento selezionato" : path;
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == 1001 && resultCode == RESULT_OK && data != null && data.getData() != null) {
+            this.avatarUri = data.getData();
+            for (ImageView avatar : this.avatarViews) {
+                avatar.setImageURI(this.avatarUri);
+                avatar.setScaleType(ImageView.ScaleType.CENTER_CROP);
+                avatar.setPadding(0, 0, 0, 0);
+            }
+        } else if (requestCode == 1002 && resultCode == RESULT_OK && data != null && data.getData() != null) {
+            this.organizerDocumentUri = data.getData();
+            this.organizerDocumentName = this.displayNameFor(this.organizerDocumentUri);
+            if (this.organizerDocumentView != null) {
+                this.organizerDocumentView.setText(this.organizerDocumentName);
+                this.organizerDocumentView.setTextColor(INK);
+            }
+        }
+    }
+
     private void openApp(String screen, boolean push) {
         if (push && this.currentScreen != screen) {
             this.history.push(this.currentScreen);
@@ -373,17 +463,34 @@ extends Activity {
         nav.setGravity(17);
         nav.setPadding(this.dp(6.0f), this.dp(4.0f), this.dp(6.0f), this.dp(4.0f));
         nav.setBackground((Drawable)this.shape(-1, -16777216, 22.0f));
-        String[] icons = new String[]{"\u2302", "\u25a4", "\u2659"};
         String[] labels = new String[]{"Home", "Prenotazioni", "Profilo"};
         for (int i = 0; i < labels.length; ++i) {
             int index = i;
             LinearLayout tab = this.column();
             tab.setGravity(17);
-            TextView icon = this.text(icons[i], 24, MUTED, false);
-            icon.setGravity(17);
+            View icon;
+            if (i == 0) {
+                ImageView home = new ImageView((Context)this);
+                home.setImageResource(R.drawable.home_outline);
+                home.setScaleType(ImageView.ScaleType.FIT_CENTER);
+                home.setContentDescription((CharSequence)"Home");
+                icon = home;
+            } else if (i == 1) {
+                ImageView book = new ImageView((Context)this);
+                book.setImageResource(R.drawable.open_book);
+                book.setScaleType(ImageView.ScaleType.FIT_CENTER);
+                book.setContentDescription((CharSequence)"Prenotazioni");
+                icon = book;
+            } else {
+                ImageView user = new ImageView((Context)this);
+                user.setImageResource(R.drawable.user_outline);
+                user.setScaleType(ImageView.ScaleType.FIT_CENTER);
+                user.setContentDescription((CharSequence)"Profilo");
+                icon = user;
+            }
             TextView label = this.text(labels[i], 11, MUTED, false);
             label.setGravity(17);
-            tab.addView((View)icon, (ViewGroup.LayoutParams)this.lp(-1, 27));
+            tab.addView(icon, (ViewGroup.LayoutParams)this.lp(-1, 27));
             tab.addView((View)label, (ViewGroup.LayoutParams)this.lp(-1, 19));
             tab.setPadding(this.dp(4.0f), this.dp(2.0f), this.dp(4.0f), this.dp(2.0f));
             tab.setBackground((Drawable)this.shape(-1, 0, 12.0f));
@@ -401,21 +508,22 @@ extends Activity {
         if (this.bottomNavigation == null) {
             return;
         }
-        int selected = this.currentScreen.equals("bookings") || this.currentScreen.equals("participants") ? 1 : (this.currentScreen.equals("profile") || this.currentScreen.startsWith("organizer") || this.currentScreen.equals("report") ? 2 : 0);
+        int selected = this.currentScreen.equals("bookings") || this.currentScreen.equals("participants") ? 1 : (this.currentScreen.equals("profile") || this.currentScreen.startsWith("organizer") || this.currentScreen.startsWith("admin") || this.currentScreen.equals("report") ? 2 : 0);
         for (int i = 0; i < this.bottomNavigation.getChildCount(); ++i) {
             LinearLayout tab = (LinearLayout)this.bottomNavigation.getChildAt(i);
             int color = i == selected ? TEAL : MUTED;
             tab.setBackground((Drawable)this.shape(i == selected ? PALE : -1, 0, 12.0f));
-            ((TextView)tab.getChildAt(0)).setTextColor(color);
+            View icon = tab.getChildAt(0);
+            ((ImageView)icon).setImageTintList(android.content.res.ColorStateList.valueOf(color));
             ((TextView)tab.getChildAt(1)).setTextColor(color);
             ((TextView)tab.getChildAt(1)).setTypeface(Typeface.DEFAULT, i == selected ? 1 : 0);
         }
     }
 
     private void showMenu(View anchor) {
-        CharSequence[] options = new String[]{"Home", "Risultati ricerca", "Prenotazioni", "Profilo", "Gestione attivita", "Segnalazione cliente"};
+        CharSequence[] options = new String[]{"Home", "Risultati ricerca", "Prenotazioni", "Segnalazione cliente", "Area amministratore"};
         new AlertDialog.Builder((Context)this).setItems(options, (dialog, which) -> {
-            String[] screens = new String[]{"home", "results", "bookings", "profile", "organizer", "report"};
+            String[] screens = new String[]{"home", "results", "bookings", "report", "admin"};
             this.navigate(screens[which]);
         }).show();
     }
@@ -443,6 +551,12 @@ extends Activity {
             case "organizer" -> this.organizerPage();
             case "activity-create" -> this.activityCreatePage();
             case "report" -> this.reportPage();
+            case "admin" -> this.adminPage();
+            case "admin-edit" -> this.adminEditPage();
+            case "admin-requests" -> this.adminRequestsPage();
+            case "admin-reports" -> this.adminReportsPage();
+            case "admin-request-detail" -> this.adminRequestDetailPage();
+            case "admin-report-detail" -> this.adminReportDetailPage();
             default -> this.homePage();
         }, (ViewGroup.LayoutParams)new FrameLayout.LayoutParams(-1, -1));
         this.bottomNavigation.setVisibility(0);
@@ -749,15 +863,13 @@ extends Activity {
     }
 
     private View profilePage() {
+        this.avatarViews.clear();
         LinearLayout body = this.column();
         TextView heading = this.text("Profilo", 27, INK, true);
         heading.setGravity(17);
         body.addView((View)heading, (ViewGroup.LayoutParams)this.lp(-1, 42));
-        TextView avatar = this.text("\u2659", 44, -16777216, false);
-        avatar.setGravity(17);
-        avatar.setBackground((Drawable)this.shape(PALE, BORDER, 40.0f));
-        avatar.setElevation((float)this.dp(2.0f));
-        LinearLayout.LayoutParams avatarParams = this.lp(64, 64);
+        ImageView avatar = this.avatar(48, "Immagine utente");
+        LinearLayout.LayoutParams avatarParams = this.lp(48, 48);
         avatarParams.gravity = 1;
         avatarParams.bottomMargin = this.dp(14.0f);
         body.addView((View)avatar, (ViewGroup.LayoutParams)avatarParams);
@@ -797,8 +909,14 @@ extends Activity {
     }
 
     private View profileEditPage() {
+        this.avatarViews.clear();
         LinearLayout body = this.column();
         body.addView((View)this.title("Modifica profilo"), (ViewGroup.LayoutParams)this.lp(-1, -2));
+        ImageView avatar = this.editableAvatar(64, "Modifica immagine profilo");
+        LinearLayout.LayoutParams avatarParams = this.lp(64, 64);
+        avatarParams.gravity = 1;
+        avatarParams.bottomMargin = this.dp(12.0f);
+        body.addView((View)avatar, (ViewGroup.LayoutParams)avatarParams);
         this.addField(body, "Nome", "Marco", 1, 44, 8);
         this.addField(body, "Cognome", "De Filippo", 1, 44, 12);
         this.addField(body, "E-mail", "marco@gmail.com", 32, 44, 12);
@@ -821,7 +939,20 @@ extends Activity {
         this.addField(body, "Indirizzo", "es.: Via Roma 13, Roma (RM)", 1, 46, 12);
         this.addField(body, "Partita IVA", "Scrivi qui", 1, 46, 12);
         this.addField(body, "Descrizione attivit\u00e0", "Scrivi qui", 131073, 110, 12);
-        this.addField(body, "Documento esercizio commerciale", "\ud83d\udcce  aggiungi qui", 1, 46, 12);
+        LinearLayout documentField = this.column();
+        LinearLayout.LayoutParams documentParams = this.lp(-1, -2);
+        documentParams.topMargin = this.dp(12.0f);
+        body.addView((View)documentField, (ViewGroup.LayoutParams)documentParams);
+        documentField.addView((View)this.text("Documento esercizio commerciale", 14, INK, true),
+            (ViewGroup.LayoutParams)this.lp(-1, -2));
+        this.organizerDocumentView = this.valueBox(
+            this.organizerDocumentName == null ? "\ud83d\udcce  Aggiungi documento" : this.organizerDocumentName, 46);
+        this.organizerDocumentView.setTextColor(this.organizerDocumentName == null ? MUTED : INK);
+        this.organizerDocumentView.setOnClickListener(view -> this.chooseOrganizerDocument());
+        this.organizerDocumentView.setContentDescription((CharSequence)"Seleziona documento esercizio commerciale");
+        LinearLayout.LayoutParams documentViewParams = this.lp(-1, 46);
+        documentViewParams.topMargin = this.dp(8.0f);
+        documentField.addView((View)this.organizerDocumentView, (ViewGroup.LayoutParams)documentViewParams);
         TextView send = this.primaryAction("INVIA", () -> Toast.makeText((Context)this, (CharSequence)"Richiesta inviata", (int)0).show());
         LinearLayout.LayoutParams sendParams = this.lp(-1, 54);
         sendParams.topMargin = this.dp(16.0f);
@@ -937,6 +1068,231 @@ extends Activity {
         sendParams.topMargin = this.dp(18.0f);
         body.addView((View)send, (ViewGroup.LayoutParams)sendParams);
         return this.scroll(body, 22);
+    }
+
+    private View adminPage() {
+        this.avatarViews.clear();
+        LinearLayout body = this.column();
+        TextView heading = this.text("Profilo amministratore", 25, INK, true);
+        heading.setGravity(17);
+        body.addView((View)heading, (ViewGroup.LayoutParams)this.lp(-1, 42));
+        ImageView avatar = this.avatar(48, "Immagine utente");
+        LinearLayout.LayoutParams avatarParams = this.lp(48, 48);
+        avatarParams.gravity = 1;
+        avatarParams.bottomMargin = this.dp(14.0f);
+        body.addView((View)avatar, (ViewGroup.LayoutParams)avatarParams);
+        body.addView((View)this.labeledValue("NOME", this.adminName, 44),
+            (ViewGroup.LayoutParams)this.lp(-1, 70));
+        LinearLayout.LayoutParams emailParams = this.lp(-1, 70);
+        emailParams.topMargin = this.dp(8.0f);
+        body.addView((View)this.labeledValue("E-MAIL", this.adminEmail, 44),
+            (ViewGroup.LayoutParams)emailParams);
+        TextView edit = this.softAction("MODIFICA PROFILO", () -> this.navigate("admin-edit"));
+        LinearLayout.LayoutParams editParams = this.lp(-1, 50);
+        editParams.topMargin = this.dp(12.0f);
+        body.addView((View)edit, (ViewGroup.LayoutParams)editParams);
+
+        TextView requests = this.action("GESTIONE RICHIESTE ORGANIZZATORE",
+            PALE, TEAL, BORDER, () -> this.navigate("admin-requests"));
+        LinearLayout.LayoutParams requestsParams = this.lp(-1, 54);
+        requestsParams.topMargin = this.dp(22.0f);
+        body.addView((View)requests, (ViewGroup.LayoutParams)requestsParams);
+        TextView reports = this.action("GESTIONE SEGNALAZIONI",
+            PALE, TEAL, BORDER, () -> this.navigate("admin-reports"));
+        LinearLayout.LayoutParams reportsParams = this.lp(-1, 54);
+        reportsParams.topMargin = this.dp(12.0f);
+        body.addView((View)reports, (ViewGroup.LayoutParams)reportsParams);
+        TextView logout = this.action("LOGOUT", WHITE, MUTED, BORDER, this::showLogin);
+        LinearLayout.LayoutParams logoutParams = this.lp(-1, 50);
+        logoutParams.topMargin = this.dp(12.0f);
+        body.addView((View)logout, (ViewGroup.LayoutParams)logoutParams);
+        return this.scroll(body, 22);
+    }
+
+    private View adminEditPage() {
+        LinearLayout body = this.column();
+        body.addView((View)this.title("Modifica profilo amministratore"),
+            (ViewGroup.LayoutParams)this.lp(-1, -2));
+        EditText name = this.input(this.adminName, 1, 44);
+        EditText email = this.input(this.adminEmail, 33, 44);
+        name.setText((CharSequence)this.adminName);
+        email.setText((CharSequence)this.adminEmail);
+        body.addView((View)this.text("NOME", 14, INK, true), (ViewGroup.LayoutParams)this.lp(-1, -2));
+        LinearLayout.LayoutParams nameParams = this.lp(-1, 44);
+        nameParams.topMargin = this.dp(8.0f);
+        body.addView((View)name, (ViewGroup.LayoutParams)nameParams);
+        LinearLayout.LayoutParams emailLabelParams = this.lp(-1, -2);
+        emailLabelParams.topMargin = this.dp(14.0f);
+        body.addView((View)this.text("E-MAIL", 14, INK, true), (ViewGroup.LayoutParams)emailLabelParams);
+        LinearLayout.LayoutParams emailParams = this.lp(-1, 44);
+        emailParams.topMargin = this.dp(8.0f);
+        body.addView((View)email, (ViewGroup.LayoutParams)emailParams);
+        TextView save = this.primaryAction("CONFERMA", () -> {
+            this.adminName = name.getText().toString().trim();
+            this.adminEmail = email.getText().toString().trim();
+            Toast.makeText((Context)this, (CharSequence)"Profilo aggiornato", Toast.LENGTH_SHORT).show();
+            this.openApp("admin", false);
+        });
+        LinearLayout.LayoutParams saveParams = this.lp(-1, 54);
+        saveParams.topMargin = this.dp(20.0f);
+        body.addView((View)save, (ViewGroup.LayoutParams)saveParams);
+        return this.scroll(body, 22);
+    }
+
+    private String[][] adminRequests() {
+        return new String[][]{
+            {"Caffè Ecstasy", "Sofia Bianchi", "Bar", "Via Ponzio Pilato 13, Salerno",
+                "IT12345678901", "Richiesta di abilitazione al ruolo di organizzatore per il locale Caffè Ecstasy."},
+            {"Caffè Letterario", "Luisa Romano", "Attività culturali", "Via Roma 45, Salerno",
+                "IT09876543210", "Documento dell'esercizio commerciale allegato alla richiesta."}
+        };
+    }
+
+    private String[][] adminReports() {
+        return new String[][]{
+            {"Comportamento inappropriato", "Marco Rossi", "Luca Bianchi",
+                "Ceramica per tutti", "Media",
+                "Il partecipante ha tenuto un comportamento non rispettoso durante l'attività."},
+            {"Mancata partecipazione", "Gaia Verdi", "Paolo Neri", "Trekking", "Bassa",
+                "Il partecipante non si è presentato all'attività senza avvisare il gruppo."}
+        };
+    }
+
+    private View adminRequestsPage() {
+        LinearLayout body = this.column();
+        body.addView((View)this.title("Richieste organizzatore"), (ViewGroup.LayoutParams)this.lp(-1, -2));
+        String[][] requests = this.adminRequests();
+        int visible = 0;
+        for (int i = 0; i < requests.length; i++) {
+            if (this.pendingAdminRequests[i]) {
+                this.addAdminListItem(body, requests[i][0], "Richiesta di " + requests[i][1],
+                    requests[i][2] + " · " + requests[i][3], true, i);
+                visible++;
+            }
+        }
+        if (visible == 0) body.addView((View)this.text("Non ci sono richieste in sospeso.",
+            14, MUTED, false), (ViewGroup.LayoutParams)this.lp(-1, 48));
+        return this.scroll(body, 22);
+    }
+
+    private View adminReportsPage() {
+        LinearLayout body = this.column();
+        body.addView((View)this.title("Gestione segnalazioni"), (ViewGroup.LayoutParams)this.lp(-1, -2));
+        String[][] reports = this.adminReports();
+        int visible = 0;
+        for (int i = 0; i < reports.length; i++) {
+            if (this.pendingAdminReports[i]) {
+                this.addAdminListItem(body, reports[i][0], "Segnalazione di " + reports[i][1],
+                    "Attività: " + reports[i][3] + " · Partecipante: " + reports[i][2], false, i);
+                visible++;
+            }
+        }
+        if (visible == 0) body.addView((View)this.text("Non ci sono segnalazioni in sospeso.",
+            14, MUTED, false), (ViewGroup.LayoutParams)this.lp(-1, 48));
+        return this.scroll(body, 22);
+    }
+
+    private void addAdminListItem(LinearLayout parent, String title, String submittedBy,
+                                  String summary, boolean organizerRequest, int index) {
+        LinearLayout card = this.column();
+        card.setPadding(this.dp(14.0f), this.dp(12.0f), this.dp(14.0f), this.dp(12.0f));
+        card.setBackground((Drawable)this.shape(WHITE, BORDER, 12.0f));
+        card.setElevation((float)this.dp(2.0f));
+        card.addView((View)this.text(title, 16, INK, true), (ViewGroup.LayoutParams)this.lp(-1, -2));
+        LinearLayout.LayoutParams senderParams = this.lp(-1, -2);
+        senderParams.topMargin = this.dp(4.0f);
+        card.addView((View)this.text(submittedBy, 13, TEAL, true), (ViewGroup.LayoutParams)senderParams);
+        LinearLayout.LayoutParams summaryParams = this.lp(-1, -2);
+        summaryParams.topMargin = this.dp(5.0f);
+        card.addView((View)this.text(summary, 13, MUTED, false), (ViewGroup.LayoutParams)summaryParams);
+        TextView detail = this.softAction("VISUALIZZA DETTAGLIO", () -> {
+            if (organizerRequest) {
+                this.selectedAdminRequest = index;
+                this.navigate("admin-request-detail");
+            } else {
+                this.selectedAdminReport = index;
+                this.navigate("admin-report-detail");
+            }
+        });
+        LinearLayout.LayoutParams detailParams = this.lp(-1, 42);
+        detailParams.topMargin = this.dp(10.0f);
+        card.addView((View)detail, (ViewGroup.LayoutParams)detailParams);
+        LinearLayout.LayoutParams cardParams = this.lp(-1, -2);
+        cardParams.bottomMargin = this.dp(12.0f);
+        parent.addView((View)card, (ViewGroup.LayoutParams)cardParams);
+        card.setOnClickListener(view -> detail.performClick());
+    }
+
+    private View adminRequestDetailPage() {
+        if (this.selectedAdminRequest < 0 || !this.pendingAdminRequests[this.selectedAdminRequest]) {
+            return this.adminRequestsPage();
+        }
+        String[] request = this.adminRequests()[this.selectedAdminRequest];
+        LinearLayout body = this.column();
+        body.addView((View)this.title("Dettaglio richiesta organizzatore"),
+            (ViewGroup.LayoutParams)this.lp(-1, -2));
+        body.addView((View)this.labeledValue("NOME ATTIVITÀ", request[0], 44),
+            (ViewGroup.LayoutParams)this.lp(-1, 70));
+        this.addAdminDetailField(body, "RICHIEDENTE", request[1]);
+        this.addAdminDetailField(body, "TIPOLOGIA ATTIVITÀ", request[2]);
+        this.addAdminDetailField(body, "INDIRIZZO", request[3]);
+        this.addAdminDetailField(body, "PARTITA IVA", request[4]);
+        this.addAdminDetailField(body, "DESCRIZIONE / DOCUMENTI", request[5]);
+        this.addAdminDecisionButtons(body, true, this.selectedAdminRequest);
+        return this.scroll(body, 22);
+    }
+
+    private View adminReportDetailPage() {
+        if (this.selectedAdminReport < 0 || !this.pendingAdminReports[this.selectedAdminReport]) {
+            return this.adminReportsPage();
+        }
+        String[] report = this.adminReports()[this.selectedAdminReport];
+        LinearLayout body = this.column();
+        body.addView((View)this.title("Dettaglio segnalazione"),
+            (ViewGroup.LayoutParams)this.lp(-1, -2));
+        body.addView((View)this.labeledValue("MOTIVO", report[0], 44),
+            (ViewGroup.LayoutParams)this.lp(-1, 70));
+        this.addAdminDetailField(body, "SEGNALATO DA", report[1]);
+        this.addAdminDetailField(body, "UTENTE SEGNALATO", report[2]);
+        this.addAdminDetailField(body, "ATTIVITÀ", report[3]);
+        this.addAdminDetailField(body, "GRADO DI COMPORTAMENTO", report[4]);
+        this.addAdminDetailField(body, "DESCRIZIONE", report[5]);
+        this.addAdminDecisionButtons(body, false, this.selectedAdminReport);
+        return this.scroll(body, 22);
+    }
+
+    private void addAdminDetailField(LinearLayout body, String label, String value) {
+        int fieldHeight = value.length() > 65 ? 96 : 44;
+        LinearLayout.LayoutParams params = this.lp(-1, fieldHeight + 26);
+        params.topMargin = this.dp(8.0f);
+        body.addView((View)this.labeledValue(label, value, fieldHeight), (ViewGroup.LayoutParams)params);
+    }
+
+    private void addAdminDecisionButtons(LinearLayout body, boolean organizerRequest, int index) {
+        LinearLayout actions = this.row();
+        TextView approve = this.softAction("APPROVA", () ->
+            this.resolveAdminDecision(organizerRequest, index, true));
+        TextView reject = this.dangerAction("RIFIUTA", () -> this.confirm(
+            "Vuoi rifiutare questa richiesta?", () -> this.resolveAdminDecision(organizerRequest, index, false)));
+        actions.addView((View)approve, (ViewGroup.LayoutParams)new LinearLayout.LayoutParams(0,
+            this.dp(48.0f), 1.0f));
+        LinearLayout.LayoutParams rejectParams = new LinearLayout.LayoutParams(0, this.dp(48.0f), 1.0f);
+        rejectParams.leftMargin = this.dp(10.0f);
+        actions.addView((View)reject, (ViewGroup.LayoutParams)rejectParams);
+        LinearLayout.LayoutParams actionsParams = this.lp(-1, 48);
+        actionsParams.topMargin = this.dp(20.0f);
+        body.addView((View)actions, (ViewGroup.LayoutParams)actionsParams);
+    }
+
+    private void resolveAdminDecision(boolean organizerRequest, int index, boolean approved) {
+        if (organizerRequest) {
+            this.pendingAdminRequests[index] = false;
+        } else {
+            this.pendingAdminReports[index] = false;
+        }
+        Toast.makeText((Context)this, (CharSequence)(approved ? "Operazione approvata" : "Richiesta rifiutata"),
+            Toast.LENGTH_SHORT).show();
+        this.openApp(organizerRequest ? "admin-requests" : "admin-reports", false);
     }
 
     private void confirm(String message, Runnable confirmed) {
