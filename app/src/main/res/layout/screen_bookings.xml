@@ -7,13 +7,13 @@
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:padding="20dp">
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Le tue prenotazioni" style="@style/SectionTitle" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/le_tue_prenotazioni" style="@style/SectionTitle" />
         <include layout="@layout/item_activity" />
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="22dp"
-            android:text="Gruppo temporaneo"
+            android:text="@string/gruppo_temporaneo"
             style="@style/SectionTitle" />
         <LinearLayout
             android:layout_width="match_parent"
@@ -32,3 +32,5 @@
         </LinearLayout>
     </LinearLayout>
 </ScrollView>
+
+

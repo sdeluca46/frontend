@@ -1,138 +1,164 @@
+/*
+ * Decompiled with CFR 0.152.
+ * 
+ * Could not load the following classes:
+ *  android.app.Activity
+ *  android.app.AlertDialog$Builder
+ *  android.content.Context
+ *  android.graphics.Color
+ *  android.graphics.Typeface
+ *  android.graphics.drawable.Drawable
+ *  android.graphics.drawable.GradientDrawable
+ *  android.os.Bundle
+ *  android.view.View
+ *  android.view.ViewGroup$LayoutParams
+ *  android.widget.EditText
+ *  android.widget.FrameLayout
+ *  android.widget.FrameLayout$LayoutParams
+ *  android.widget.ImageView
+ *  android.widget.ImageView$ScaleType
+ *  android.widget.LinearLayout
+ *  android.widget.LinearLayout$LayoutParams
+ *  android.widget.ScrollView
+ *  android.widget.TextView
+ *  android.widget.Toast
+ *  it.unisa.outly.R$drawable
+ */
 package it.unisa.outly;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.content.Context;
 import android.graphics.Color;
 import android.graphics.Typeface;
+import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
-import android.text.InputType;
-import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.EditText;
 import android.widget.FrameLayout;
-import android.widget.HorizontalScrollView;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
+import android.widget.SeekBar;
 import android.widget.TextView;
 import android.widget.Toast;
-
+import it.unisa.outly.R;
 import java.util.ArrayDeque;
 import java.util.Deque;
 
-public class MainActivity extends Activity {
-    private static final int INK = Color.rgb(38, 58, 61);
-    private static final int TEAL = Color.rgb(34, 144, 126);
-    private static final int AQUA = Color.rgb(43, 166, 185);
-    private static final int MUTED = Color.rgb(91, 116, 119);
-    private static final int PALE = Color.rgb(237, 247, 244);
-    private static final int FIELD = Color.rgb(246, 249, 248);
-    private static final int BORDER = Color.rgb(216, 231, 227);
-    private static final int RED = Color.rgb(170, 68, 68);
-    private static final int WHITE = Color.WHITE;
-
+public class MainActivity
+extends Activity {
+    private static final int INK = Color.rgb((int)38, (int)58, (int)61);
+    private static final int TEAL = Color.rgb((int)34, (int)144, (int)126);
+    private static final int AQUA = Color.rgb((int)43, (int)166, (int)185);
+    private static final int MUTED = Color.rgb((int)91, (int)116, (int)119);
+    private static final int PALE = Color.rgb((int)237, (int)247, (int)244);
+    private static final int FIELD = Color.rgb((int)246, (int)249, (int)248);
+    private static final int BORDER = Color.rgb((int)216, (int)231, (int)227);
+    private static final int RED = Color.rgb((int)170, (int)68, (int)68);
+    private static final int WHITE = -1;
     private FrameLayout root;
     private LinearLayout mainLayout;
     private FrameLayout contentFrame;
     private LinearLayout bottomNavigation;
     private String currentScreen = "login";
-    private final Deque<String> history = new ArrayDeque<>();
+    private final Deque<String> history = new ArrayDeque<String>();
 
-    @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        getWindow().setDecorFitsSystemWindows(true);
-        getWindow().setStatusBarColor(WHITE);
-        getWindow().setNavigationBarColor(WHITE);
-        getWindow().getDecorView().setSystemUiVisibility(
-            View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
-        root = new FrameLayout(this);
-        root.setBackgroundColor(WHITE);
-        root.setOnApplyWindowInsetsListener((view, insets) -> {
+        this.getWindow().setDecorFitsSystemWindows(true);
+        this.getWindow().setStatusBarColor(-1);
+        this.getWindow().setNavigationBarColor(-1);
+        this.getWindow().getDecorView().setSystemUiVisibility(8208);
+        this.root = new FrameLayout((Context)this);
+        this.root.setBackgroundColor(-1);
+        this.root.setOnApplyWindowInsetsListener((view, insets) -> {
             view.setPadding(0, insets.getSystemWindowInsetTop(), 0, insets.getSystemWindowInsetBottom());
             return insets;
         });
-        setContentView(root);
-        root.requestApplyInsets();
-        showLogin();
+        this.setContentView((View)this.root);
+        this.root.requestApplyInsets();
+        this.showLogin();
     }
 
     private int dp(float value) {
-        return (int) (value * getResources().getDisplayMetrics().density + 0.5f);
+        return (int)(value * this.getResources().getDisplayMetrics().density + 0.5f);
     }
 
     private GradientDrawable shape(int fill, int stroke, float radius) {
-        GradientDrawable drawable = new GradientDrawable();
-        drawable.setColor(fill);
-        drawable.setCornerRadius(dp(radius));
-        if (stroke != Color.TRANSPARENT) drawable.setStroke(dp(1), stroke);
-        return drawable;
+        GradientDrawable drawable2 = new GradientDrawable();
+        drawable2.setColor(fill);
+        drawable2.setCornerRadius((float)this.dp(radius));
+        if (stroke != 0) {
+            drawable2.setStroke(this.dp(1.0f), stroke);
+        }
+        return drawable2;
     }
 
     private LinearLayout column() {
-        LinearLayout layout = new LinearLayout(this);
-        layout.setOrientation(LinearLayout.VERTICAL);
+        LinearLayout layout = new LinearLayout((Context)this);
+        layout.setOrientation(1);
         return layout;
     }
 
     private LinearLayout row() {
-        LinearLayout layout = new LinearLayout(this);
-        layout.setOrientation(LinearLayout.HORIZONTAL);
-        layout.setGravity(Gravity.CENTER_VERTICAL);
+        LinearLayout layout = new LinearLayout((Context)this);
+        layout.setOrientation(0);
+        layout.setGravity(16);
         return layout;
     }
 
     private TextView text(String value, int size, int color, boolean bold) {
-        TextView view = new TextView(this);
-        view.setText(value);
-        view.setTextSize(size);
+        TextView view = new TextView((Context)this);
+        view.setText((CharSequence)value);
+        view.setTextSize((float)size);
         view.setTextColor(color);
-        if (bold) view.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
-        view.setGravity(Gravity.CENTER_VERTICAL);
+        if (bold) {
+            view.setTypeface(Typeface.DEFAULT, 1);
+        }
+        view.setGravity(16);
         return view;
     }
 
     private LinearLayout.LayoutParams lp(int width, int height) {
-        return new LinearLayout.LayoutParams(
-            width < 0 ? width : dp(width), height < 0 ? height : dp(height));
+        return new LinearLayout.LayoutParams(width < 0 ? width : this.dp(width), height < 0 ? height : this.dp(height));
     }
 
     private void margins(View view, int left, int top, int right, int bottom) {
         ViewGroup.LayoutParams raw = view.getLayoutParams();
         if (raw instanceof LinearLayout.LayoutParams) {
-            LinearLayout.LayoutParams params = (LinearLayout.LayoutParams) raw;
-            params.setMargins(dp(left), dp(top), dp(right), dp(bottom));
-            view.setLayoutParams(params);
+            LinearLayout.LayoutParams params = (LinearLayout.LayoutParams)raw;
+            params.setMargins(this.dp(left), this.dp(top), this.dp(right), this.dp(bottom));
+            view.setLayoutParams((ViewGroup.LayoutParams)params);
         }
     }
 
     private ScrollView scroll(LinearLayout content, int horizontalPadding) {
-        ScrollView scroll = new ScrollView(this);
+        ScrollView scroll = new ScrollView((Context)this);
         scroll.setFillViewport(true);
         scroll.setClipToPadding(false);
         scroll.setVerticalScrollBarEnabled(false);
-        content.setPadding(dp(horizontalPadding), dp(12), dp(horizontalPadding), dp(24));
-        scroll.addView(content, new ScrollView.LayoutParams(
-            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        content.setPadding(this.dp(horizontalPadding), this.dp(12.0f), this.dp(horizontalPadding), this.dp(24.0f));
+        scroll.addView((View)content, (ViewGroup.LayoutParams)new FrameLayout.LayoutParams(-1, -2));
         return scroll;
     }
 
     private TextView title(String value) {
-        TextView view = text(value, 22, INK, true);
-        view.setGravity(Gravity.CENTER_VERTICAL);
-        view.setPadding(0, 0, 0, dp(18));
+        TextView view = this.text(value, 22, INK, true);
+        view.setGravity(16);
+        view.setPadding(0, 0, 0, this.dp(18.0f));
         return view;
     }
 
     private TextView action(String value, int fill, int foreground, int stroke, Runnable click) {
-        TextView button = text(value, 15, foreground, true);
-        button.setGravity(Gravity.CENTER);
-        button.setPadding(dp(12), 0, dp(12), 0);
-        button.setMinHeight(dp(48));
-        button.setBackground(shape(fill, stroke, 9));
-        button.setElevation(dp(2));
+        TextView button = this.text(value, 15, foreground, true);
+        button.setGravity(17);
+        button.setPadding(this.dp(12.0f), 0, this.dp(12.0f), 0);
+        button.setMinHeight(this.dp(48.0f));
+        button.setBackground((Drawable)this.shape(fill, stroke, 9.0f));
+        button.setElevation((float)this.dp(2.0f));
         button.setClickable(true);
         button.setFocusable(true);
         button.setOnClickListener(view -> click.run());
@@ -140,806 +166,794 @@ public class MainActivity extends Activity {
     }
 
     private TextView primaryAction(String value, Runnable click) {
-        TextView button = action(value, TEAL, WHITE, TEAL, click);
-        button.setMinHeight(dp(54));
+        TextView button = this.action(value, TEAL, -1, TEAL, click);
+        button.setMinHeight(this.dp(54.0f));
         return button;
     }
 
     private TextView softAction(String value, Runnable click) {
-        return action(value, PALE, TEAL, BORDER, click);
+        return this.action(value, PALE, TEAL, BORDER, click);
     }
 
     private TextView dangerAction(String value, Runnable click) {
-        return action(value, WHITE, RED, BORDER, click);
+        return this.action(value, -1, RED, BORDER, click);
     }
 
     private EditText input(String hint, int inputType, int height) {
-        EditText editText = new EditText(this);
-        editText.setSingleLine(height < 85 && (inputType & InputType.TYPE_TEXT_FLAG_MULTI_LINE) == 0);
-        editText.setTextSize(15);
+        EditText editText = new EditText((Context)this);
+        editText.setSingleLine(height < 85 && (inputType & 0x20000) == 0);
+        editText.setTextSize(15.0f);
         editText.setTextColor(INK);
-        editText.setHintTextColor(Color.rgb(151, 174, 174));
-        editText.setHint(hint);
+        editText.setHintTextColor(Color.rgb((int)151, (int)174, (int)174));
+        editText.setHint((CharSequence)hint);
         editText.setInputType(inputType);
-        editText.setPadding(dp(14), dp(10), dp(14), dp(10));
-        editText.setBackground(shape(FIELD, BORDER, 8));
-        editText.setMinHeight(dp(height));
+        editText.setPadding(this.dp(14.0f), this.dp(10.0f), this.dp(14.0f), this.dp(10.0f));
+        editText.setBackground((Drawable)this.shape(FIELD, BORDER, 8.0f));
+        editText.setMinHeight(this.dp(height));
         return editText;
     }
 
     private TextView valueBox(String value, int height) {
-        TextView view = text(value, 15, MUTED, false);
-        view.setPadding(dp(14), dp(8), dp(14), dp(8));
-        view.setBackground(shape(FIELD, BORDER, 8));
-        view.setMinHeight(dp(height));
+        TextView view = this.text(value, 15, MUTED, false);
+        view.setPadding(this.dp(14.0f), this.dp(8.0f), this.dp(14.0f), this.dp(8.0f));
+        view.setBackground((Drawable)this.shape(FIELD, BORDER, 8.0f));
+        view.setMinHeight(this.dp(height));
         return view;
     }
 
     private LinearLayout labeledField(String label, String hint, int inputType, int height) {
-        LinearLayout group = column();
-        TextView heading = text(label, 14, INK, true);
-        group.addView(heading, lp(-1, -2));
-        EditText editText = input(hint, inputType, height);
-        LinearLayout.LayoutParams fieldParams = lp(-1, height);
-        fieldParams.topMargin = dp(8);
-        group.addView(editText, fieldParams);
+        LinearLayout group = this.column();
+        TextView heading = this.text(label, 14, INK, true);
+        group.addView((View)heading, (ViewGroup.LayoutParams)this.lp(-1, -2));
+        EditText editText = this.input(hint, inputType, height);
+        LinearLayout.LayoutParams fieldParams = this.lp(-1, height);
+        fieldParams.topMargin = this.dp(8.0f);
+        group.addView((View)editText, (ViewGroup.LayoutParams)fieldParams);
         return group;
     }
 
     private LinearLayout labeledValue(String label, String value, int height) {
-        LinearLayout group = column();
-        group.addView(text(label, 14, INK, true), lp(-1, -2));
-        TextView box = valueBox(value, height);
-        LinearLayout.LayoutParams fieldParams = lp(-1, height);
-        fieldParams.topMargin = dp(8);
-        group.addView(box, fieldParams);
+        LinearLayout group = this.column();
+        group.addView((View)this.text(label, 14, INK, true), (ViewGroup.LayoutParams)this.lp(-1, -2));
+        TextView box = this.valueBox(value, height);
+        LinearLayout.LayoutParams fieldParams = this.lp(-1, height);
+        fieldParams.topMargin = this.dp(8.0f);
+        group.addView((View)box, (ViewGroup.LayoutParams)fieldParams);
         return group;
     }
 
     private void showLogin() {
-        currentScreen = "login";
-        root.removeAllViews();
-        ScrollView page = new ScrollView(this);
+        this.currentScreen = "login";
+        this.root.removeAllViews();
+        ScrollView page = new ScrollView((Context)this);
         page.setFillViewport(true);
-        LinearLayout form = column();
-        form.setPadding(dp(32), dp(14), dp(32), dp(30));
-
-        TextView heading = text("Login", 30, INK, true);
-        heading.setGravity(Gravity.CENTER);
-        form.addView(heading, lp(-1, 54));
-
-        TextView avatar = text("♙", 48, Color.BLACK, false);
-        avatar.setGravity(Gravity.CENTER);
-        avatar.setBackground(shape(PALE, BORDER, 50));
-        avatar.setElevation(dp(3));
-        LinearLayout.LayoutParams avatarParams = lp(68, 68);
-        avatarParams.gravity = Gravity.CENTER_HORIZONTAL;
-        avatarParams.topMargin = dp(12);
-        avatarParams.bottomMargin = dp(28);
-        form.addView(avatar, avatarParams);
-
-        form.addView(labeledField("E-MAIL", "Inserisci e-mail",
-            InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS, 44), lp(-1, -2));
-        LinearLayout.LayoutParams passParams = lp(-1, -2);
-        passParams.topMargin = dp(12);
-        form.addView(labeledField("PASSWORD", "Inserisci password",
-            InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD, 44), passParams);
-
-        TextView login = primaryAction("ACCEDI", () -> openApp("home", false));
-        LinearLayout.LayoutParams loginParams = lp(-1, 54);
-        loginParams.topMargin = dp(44);
-        form.addView(login, loginParams);
-
-        TextView register = text("sei nuovo? Registrati", 18, AQUA, false);
-        register.setOnClickListener(view -> showRegistration());
-        LinearLayout.LayoutParams registerParams = lp(-1, 42);
-        registerParams.topMargin = dp(2);
-        form.addView(register, registerParams);
-
-        page.addView(form);
-        root.addView(page, new FrameLayout.LayoutParams(-1, -1));
+        LinearLayout form = this.column();
+        form.setPadding(this.dp(32.0f), this.dp(14.0f), this.dp(32.0f), this.dp(30.0f));
+        TextView heading = this.text("Login", 30, INK, true);
+        heading.setGravity(17);
+        form.addView((View)heading, (ViewGroup.LayoutParams)this.lp(-1, 54));
+        TextView avatar = this.text("\u2659", 48, -16777216, false);
+        avatar.setGravity(17);
+        avatar.setBackground((Drawable)this.shape(PALE, BORDER, 50.0f));
+        avatar.setElevation((float)this.dp(3.0f));
+        LinearLayout.LayoutParams avatarParams = this.lp(68, 68);
+        avatarParams.gravity = 1;
+        avatarParams.topMargin = this.dp(12.0f);
+        avatarParams.bottomMargin = this.dp(28.0f);
+        form.addView((View)avatar, (ViewGroup.LayoutParams)avatarParams);
+        form.addView((View)this.labeledField("E-MAIL", "Inserisci e-mail", 33, 44), (ViewGroup.LayoutParams)this.lp(-1, -2));
+        LinearLayout.LayoutParams passParams = this.lp(-1, -2);
+        passParams.topMargin = this.dp(12.0f);
+        form.addView((View)this.labeledField("PASSWORD", "Inserisci password", 129, 44), (ViewGroup.LayoutParams)passParams);
+        TextView login = this.primaryAction("ACCEDI", () -> this.openApp("home", false));
+        LinearLayout.LayoutParams loginParams = this.lp(-1, 54);
+        loginParams.topMargin = this.dp(44.0f);
+        form.addView((View)login, (ViewGroup.LayoutParams)loginParams);
+        TextView register = this.text("sei nuovo? Registrati", 18, AQUA, false);
+        register.setOnClickListener(view -> this.showRegistration());
+        LinearLayout.LayoutParams registerParams = this.lp(-1, 42);
+        registerParams.topMargin = this.dp(2.0f);
+        form.addView((View)register, (ViewGroup.LayoutParams)registerParams);
+        page.addView((View)form);
+        this.root.addView((View)page, (ViewGroup.LayoutParams)new FrameLayout.LayoutParams(-1, -1));
     }
 
     private void showRegistration() {
-        currentScreen = "registration";
-        root.removeAllViews();
-        ScrollView page = new ScrollView(this);
+        this.currentScreen = "registration";
+        this.root.removeAllViews();
+        ScrollView page = new ScrollView((Context)this);
         page.setFillViewport(true);
-        LinearLayout form = column();
-        form.setPadding(dp(32), dp(18), dp(32), dp(28));
-
-        ImageView logo = logo(68);
-        LinearLayout.LayoutParams logoParams = lp(68, 68);
-        logoParams.gravity = Gravity.CENTER_HORIZONTAL;
-        form.addView(logo, logoParams);
-        TextView heading = text("Registrazione", 28, INK, true);
-        heading.setGravity(Gravity.CENTER);
-        LinearLayout.LayoutParams headingParams = lp(-1, 62);
-        headingParams.bottomMargin = dp(10);
-        form.addView(heading, headingParams);
-
-        addField(form, "NOME", "Inserisci nome", InputType.TYPE_CLASS_TEXT, 42, 16);
-        addField(form, "COGNOME", "Inserisci cognome", InputType.TYPE_CLASS_TEXT, 42, 16);
-        addField(form, "E-MAIL", "Inserisci e-mail", InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS, 42, 16);
-        addField(form, "PASSWORD", "Inserisci password", InputType.TYPE_TEXT_VARIATION_PASSWORD, 42, 16);
-        addField(form, "TELEFONO", "Inserisci telefono", InputType.TYPE_CLASS_PHONE, 42, 16);
-        TextView confirm = primaryAction("CONFERMA", () -> {
-            Toast.makeText(this, "Registrazione completata", Toast.LENGTH_SHORT).show();
-            showLogin();
+        LinearLayout form = this.column();
+        form.setPadding(this.dp(32.0f), this.dp(18.0f), this.dp(32.0f), this.dp(28.0f));
+        ImageView logo = this.logo(68);
+        LinearLayout.LayoutParams logoParams = this.lp(68, 68);
+        logoParams.gravity = 1;
+        form.addView((View)logo, (ViewGroup.LayoutParams)logoParams);
+        TextView heading = this.text("Registrazione", 28, INK, true);
+        heading.setGravity(17);
+        LinearLayout.LayoutParams headingParams = this.lp(-1, 62);
+        headingParams.bottomMargin = this.dp(10.0f);
+        form.addView((View)heading, (ViewGroup.LayoutParams)headingParams);
+        this.addField(form, "NOME", "Inserisci nome", 1, 42, 16);
+        this.addField(form, "COGNOME", "Inserisci cognome", 1, 42, 16);
+        this.addField(form, "E-MAIL", "Inserisci e-mail", 32, 42, 16);
+        this.addField(form, "PASSWORD", "Inserisci password", 128, 42, 16);
+        this.addField(form, "TELEFONO", "Inserisci telefono", 3, 42, 16);
+        TextView confirm = this.primaryAction("CONFERMA", () -> {
+            Toast.makeText((Context)this, (CharSequence)"Registrazione completata", (int)0).show();
+            this.showLogin();
         });
-        LinearLayout.LayoutParams buttonParams = lp(-1, 54);
-        buttonParams.topMargin = dp(42);
-        form.addView(confirm, buttonParams);
-        page.addView(form);
-        root.addView(page, new FrameLayout.LayoutParams(-1, -1));
+        LinearLayout.LayoutParams buttonParams = this.lp(-1, 54);
+        buttonParams.topMargin = this.dp(42.0f);
+        form.addView((View)confirm, (ViewGroup.LayoutParams)buttonParams);
+        page.addView((View)form);
+        this.root.addView((View)page, (ViewGroup.LayoutParams)new FrameLayout.LayoutParams(-1, -1));
     }
 
     private void addField(LinearLayout parent, String label, String hint, int type, int height, int top) {
-        int classBits = type & InputType.TYPE_MASK_CLASS;
-        int inputType = classBits == 0 ? InputType.TYPE_CLASS_TEXT | type : type;
-        LinearLayout group = labeledField(label, hint, inputType, height);
-        LinearLayout.LayoutParams params = lp(-1, -2);
-        params.topMargin = dp(top);
-        parent.addView(group, params);
+        int classBits = type & 0xF;
+        int inputType = classBits == 0 ? 1 | type : type;
+        LinearLayout group = this.labeledField(label, hint, inputType, height);
+        LinearLayout.LayoutParams params = this.lp(-1, -2);
+        params.topMargin = this.dp(top);
+        parent.addView((View)group, (ViewGroup.LayoutParams)params);
     }
 
     private LinearLayout selectField(String label, String[] choices) {
-        return selectField(label, choices, 44);
+        return this.selectField(label, choices, 44);
     }
 
     private LinearLayout selectField(String label, String[] choices, int height) {
-        LinearLayout group = column();
-        group.addView(text(label, 14, INK, true), lp(-1, -2));
-        LinearLayout select = row();
-        select.setPadding(dp(14), 0, dp(14), 0);
-        select.setBackground(shape(FIELD, BORDER, 8));
-        TextView selectedValue = text("Scegli", 15, MUTED, false);
-        select.addView(selectedValue, new LinearLayout.LayoutParams(0, -1, 1));
-        TextView arrow = text("▾", 18, MUTED, false);
-        arrow.setGravity(Gravity.CENTER);
-        select.addView(arrow, lp(24, -1));
-        LinearLayout.LayoutParams selectParams = lp(-1, height);
-        selectParams.topMargin = dp(8);
-        group.addView(select, selectParams);
-        select.setOnClickListener(view -> new AlertDialog.Builder(this)
-            .setItems(choices, (dialog, which) -> selectedValue.setText(choices[which])).show());
+        LinearLayout group = this.column();
+        group.addView((View)this.text(label, 14, INK, true), (ViewGroup.LayoutParams)this.lp(-1, -2));
+        LinearLayout select = this.row();
+        select.setPadding(this.dp(14.0f), 0, this.dp(14.0f), 0);
+        select.setBackground((Drawable)this.shape(FIELD, BORDER, 8.0f));
+        TextView selectedValue = this.text("Scegli", 15, MUTED, false);
+        select.addView((View)selectedValue, (ViewGroup.LayoutParams)new LinearLayout.LayoutParams(0, -1, 1.0f));
+        TextView arrow = this.text("\u25be", 18, MUTED, false);
+        arrow.setGravity(17);
+        select.addView((View)arrow, (ViewGroup.LayoutParams)this.lp(24, -1));
+        LinearLayout.LayoutParams selectParams = this.lp(-1, height);
+        selectParams.topMargin = this.dp(8.0f);
+        group.addView((View)select, (ViewGroup.LayoutParams)selectParams);
+        select.setOnClickListener(view -> new AlertDialog.Builder((Context)this).setItems((CharSequence[])choices, (dialog, which) -> selectedValue.setText((CharSequence)choices[which])).show());
         return group;
     }
 
     private int typeFor(int type) {
-        return (type & InputType.TYPE_MASK_CLASS) == 0 ? InputType.TYPE_CLASS_TEXT | type : type;
+        return (type & 0xF) == 0 ? 1 | type : type;
     }
 
     private ImageView logo(int size) {
-        ImageView image = new ImageView(this);
+        ImageView image = new ImageView((Context)this);
         image.setImageResource(R.drawable.outly_logo);
         image.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        image.setContentDescription("Logo Outly");
+        image.setContentDescription((CharSequence)"Logo Outly");
         return image;
     }
 
     private void openApp(String screen, boolean push) {
-        if (push && currentScreen != screen) history.push(currentScreen);
-        if (mainLayout == null) createMainLayout();
-        root.removeAllViews();
-        root.addView(mainLayout, new FrameLayout.LayoutParams(-1, -1));
-        showContent(screen);
+        if (push && this.currentScreen != screen) {
+            this.history.push(this.currentScreen);
+        }
+        if (this.mainLayout == null) {
+            this.createMainLayout();
+        }
+        this.root.removeAllViews();
+        this.root.addView((View)this.mainLayout, (ViewGroup.LayoutParams)new FrameLayout.LayoutParams(-1, -1));
+        this.showContent(screen);
     }
 
     private void createMainLayout() {
-        mainLayout = column();
-        mainLayout.setBackgroundColor(WHITE);
-
-        LinearLayout header = row();
-        header.setPadding(dp(28), dp(10), dp(28), dp(6));
-        TextView menu = text("☰", 23, INK, false);
-        menu.setGravity(Gravity.CENTER);
-        menu.setBackground(shape(WHITE, BORDER, 40));
-        menu.setOnClickListener(view -> showMenu(view));
-        header.addView(menu, lp(42, 42));
-        View spacer = new View(this);
-        header.addView(spacer, new LinearLayout.LayoutParams(0, dp(1), 1));
-        header.addView(logo(52), lp(52, 52));
-        mainLayout.addView(header, lp(-1, 64));
-
-        contentFrame = new FrameLayout(this);
-        mainLayout.addView(contentFrame, new LinearLayout.LayoutParams(-1, 0, 1));
-        bottomNavigation = buildBottomNavigation();
-        LinearLayout.LayoutParams navParams = lp(232, 64);
-        navParams.gravity = Gravity.CENTER_HORIZONTAL;
-        navParams.bottomMargin = dp(8);
-        mainLayout.addView(bottomNavigation, navParams);
+        this.mainLayout = this.column();
+        this.mainLayout.setBackgroundColor(-1);
+        LinearLayout header = this.row();
+        header.setPadding(this.dp(28.0f), this.dp(10.0f), this.dp(28.0f), this.dp(6.0f));
+        TextView menu = this.text("\u2630", 23, INK, false);
+        menu.setGravity(17);
+        menu.setBackground((Drawable)this.shape(-1, BORDER, 40.0f));
+        menu.setOnClickListener(view -> this.showMenu(view));
+        header.addView((View)menu, (ViewGroup.LayoutParams)this.lp(42, 42));
+        View spacer = new View((Context)this);
+        header.addView(spacer, (ViewGroup.LayoutParams)new LinearLayout.LayoutParams(0, this.dp(1.0f), 1.0f));
+        header.addView((View)this.logo(52), (ViewGroup.LayoutParams)this.lp(52, 52));
+        this.mainLayout.addView((View)header, (ViewGroup.LayoutParams)this.lp(-1, 64));
+        this.contentFrame = new FrameLayout((Context)this);
+        this.mainLayout.addView((View)this.contentFrame, (ViewGroup.LayoutParams)new LinearLayout.LayoutParams(-1, 0, 1.0f));
+        this.bottomNavigation = this.buildBottomNavigation();
+        LinearLayout.LayoutParams navParams = this.lp(232, 64);
+        navParams.gravity = 1;
+        navParams.bottomMargin = this.dp(8.0f);
+        this.mainLayout.addView((View)this.bottomNavigation, (ViewGroup.LayoutParams)navParams);
     }
 
     private LinearLayout buildBottomNavigation() {
-        LinearLayout nav = row();
-        nav.setGravity(Gravity.CENTER);
-        nav.setPadding(dp(6), dp(4), dp(6), dp(4));
-        nav.setBackground(shape(WHITE, Color.BLACK, 22));
-        String[] icons = {"⌂", "▤", "♙"};
-        String[] labels = {"Home", "Prenotazioni", "Profilo"};
-        for (int i = 0; i < labels.length; i++) {
-            final int index = i;
-            LinearLayout tab = column();
-            tab.setGravity(Gravity.CENTER);
-            TextView icon = text(icons[i], 24, MUTED, false);
-            icon.setGravity(Gravity.CENTER);
-            TextView label = text(labels[i], 11, MUTED, false);
-            label.setGravity(Gravity.CENTER);
-            tab.addView(icon, lp(-1, 27));
-            tab.addView(label, lp(-1, 19));
-            tab.setPadding(dp(4), dp(2), dp(4), dp(2));
-            tab.setBackground(shape(WHITE, Color.TRANSPARENT, 12));
+        LinearLayout nav = this.row();
+        nav.setGravity(17);
+        nav.setPadding(this.dp(6.0f), this.dp(4.0f), this.dp(6.0f), this.dp(4.0f));
+        nav.setBackground((Drawable)this.shape(-1, -16777216, 22.0f));
+        String[] icons = new String[]{"\u2302", "\u25a4", "\u2659"};
+        String[] labels = new String[]{"Home", "Prenotazioni", "Profilo"};
+        for (int i = 0; i < labels.length; ++i) {
+            int index = i;
+            LinearLayout tab = this.column();
+            tab.setGravity(17);
+            TextView icon = this.text(icons[i], 24, MUTED, false);
+            icon.setGravity(17);
+            TextView label = this.text(labels[i], 11, MUTED, false);
+            label.setGravity(17);
+            tab.addView((View)icon, (ViewGroup.LayoutParams)this.lp(-1, 27));
+            tab.addView((View)label, (ViewGroup.LayoutParams)this.lp(-1, 19));
+            tab.setPadding(this.dp(4.0f), this.dp(2.0f), this.dp(4.0f), this.dp(2.0f));
+            tab.setBackground((Drawable)this.shape(-1, 0, 12.0f));
             tab.setOnClickListener(view -> {
-                history.clear();
-                showContent(index == 0 ? "home" : index == 1 ? "bookings" : "profile");
+                this.history.clear();
+                this.showContent(index == 0 ? "home" : (index == 1 ? "bookings" : "profile"));
             });
-            LinearLayout.LayoutParams tabParams = new LinearLayout.LayoutParams(0, -1, 1);
-            nav.addView(tab, tabParams);
+            LinearLayout.LayoutParams tabParams = new LinearLayout.LayoutParams(0, -1, 1.0f);
+            nav.addView((View)tab, (ViewGroup.LayoutParams)tabParams);
         }
         return nav;
     }
 
     private void updateBottomNavigation() {
-        if (bottomNavigation == null) return;
-        int selected = currentScreen.equals("bookings") || currentScreen.equals("participants") ? 1
-            : currentScreen.equals("profile") || currentScreen.startsWith("organizer") || currentScreen.equals("report") ? 2 : 0;
-        for (int i = 0; i < bottomNavigation.getChildCount(); i++) {
-            LinearLayout tab = (LinearLayout) bottomNavigation.getChildAt(i);
+        if (this.bottomNavigation == null) {
+            return;
+        }
+        int selected = this.currentScreen.equals("bookings") || this.currentScreen.equals("participants") ? 1 : (this.currentScreen.equals("profile") || this.currentScreen.startsWith("organizer") || this.currentScreen.equals("report") ? 2 : 0);
+        for (int i = 0; i < this.bottomNavigation.getChildCount(); ++i) {
+            LinearLayout tab = (LinearLayout)this.bottomNavigation.getChildAt(i);
             int color = i == selected ? TEAL : MUTED;
-            tab.setBackground(shape(i == selected ? PALE : WHITE, Color.TRANSPARENT, 12));
-            ((TextView) tab.getChildAt(0)).setTextColor(color);
-            ((TextView) tab.getChildAt(1)).setTextColor(color);
-            ((TextView) tab.getChildAt(1)).setTypeface(Typeface.DEFAULT, i == selected ? Typeface.BOLD : Typeface.NORMAL);
+            tab.setBackground((Drawable)this.shape(i == selected ? PALE : -1, 0, 12.0f));
+            ((TextView)tab.getChildAt(0)).setTextColor(color);
+            ((TextView)tab.getChildAt(1)).setTextColor(color);
+            ((TextView)tab.getChildAt(1)).setTypeface(Typeface.DEFAULT, i == selected ? 1 : 0);
         }
     }
 
     private void showMenu(View anchor) {
-        String[] options = {"Home", "Risultati ricerca", "Prenotazioni", "Profilo", "Gestione attivita", "Segnalazione cliente"};
-        new AlertDialog.Builder(this).setItems(options, (dialog, which) -> {
-            String[] screens = {"home", "results", "bookings", "profile", "organizer", "report"};
-            navigate(screens[which]);
+        CharSequence[] options = new String[]{"Home", "Risultati ricerca", "Prenotazioni", "Profilo", "Gestione attivita", "Segnalazione cliente"};
+        new AlertDialog.Builder((Context)this).setItems(options, (dialog, which) -> {
+            String[] screens = new String[]{"home", "results", "bookings", "profile", "organizer", "report"};
+            this.navigate(screens[which]);
         }).show();
     }
 
     private void navigate(String screen) {
-        openApp(screen, true);
+        this.openApp(screen, true);
     }
 
     private void showContent(String screen) {
-        currentScreen = screen;
-        if (contentFrame == null) return;
-        contentFrame.removeAllViews();
-        View page;
-        switch (screen) {
-            case "home": page = homePage(); break;
-            case "filters": page = filtersPage(); break;
-            case "results": page = resultsPage(); break;
-            case "detail": page = detailPage(); break;
-            case "bookings": page = bookingsPage(); break;
-            case "participants": page = participantsPage(); break;
-            case "profile": page = profilePage(); break;
-            case "profile-edit": page = profileEditPage(); break;
-            case "organizer-request": page = organizerRequestPage(); break;
-            case "organizer": page = organizerPage(); break;
-            case "activity-create": page = activityCreatePage(); break;
-            case "report": page = reportPage(); break;
-            default: page = homePage();
+        this.currentScreen = screen;
+        if (this.contentFrame == null) {
+            return;
         }
-        contentFrame.addView(page, new FrameLayout.LayoutParams(-1, -1));
-        bottomNavigation.setVisibility(View.VISIBLE);
-        updateBottomNavigation();
+        this.contentFrame.removeAllViews();
+        this.contentFrame.addView(switch (screen) {
+            case "home" -> this.homePage();
+            case "filters" -> this.filtersPage();
+            case "results" -> this.resultsPage();
+            case "detail" -> this.detailPage();
+            case "bookings" -> this.bookingsPage();
+            case "participants" -> this.participantsPage();
+            case "profile" -> this.profilePage();
+            case "profile-edit" -> this.profileEditPage();
+            case "organizer-request" -> this.organizerRequestPage();
+            case "organizer" -> this.organizerPage();
+            case "activity-create" -> this.activityCreatePage();
+            case "report" -> this.reportPage();
+            default -> this.homePage();
+        }, (ViewGroup.LayoutParams)new FrameLayout.LayoutParams(-1, -1));
+        this.bottomNavigation.setVisibility(0);
+        this.updateBottomNavigation();
     }
 
     private View homePage() {
-        FrameLayout frame = new FrameLayout(this);
-        TextView prompt = text("Cosa vuoi fare oggi?", 20, INK, false);
-        prompt.setGravity(Gravity.CENTER);
-        prompt.setBackground(shape(WHITE, AQUA, 34));
-        prompt.setElevation(dp(3));
-        FrameLayout.LayoutParams promptParams = new FrameLayout.LayoutParams(-1, dp(58), Gravity.CENTER);
-        promptParams.setMargins(dp(52), 0, dp(52), dp(8));
-        frame.addView(prompt, promptParams);
-        prompt.setOnClickListener(view -> navigate("filters"));
+        FrameLayout frame = new FrameLayout((Context)this);
+        TextView prompt = this.text("Cosa vuoi fare oggi?", 20, INK, false);
+        prompt.setGravity(17);
+        prompt.setBackground((Drawable)this.shape(-1, AQUA, 34.0f));
+        prompt.setElevation((float)this.dp(3.0f));
+        FrameLayout.LayoutParams promptParams = new FrameLayout.LayoutParams(-1, this.dp(58.0f), 17);
+        promptParams.setMargins(this.dp(52.0f), 0, this.dp(52.0f), this.dp(8.0f));
+        frame.addView((View)prompt, (ViewGroup.LayoutParams)promptParams);
+        prompt.setOnClickListener(view -> this.navigate("filters"));
         return frame;
     }
 
     private View filtersPage() {
-        LinearLayout body = column();
-        body.addView(title("Cosa vuoi fare oggi?"), lp(-1, -2));
-        addField(body, "costo", "€ 0,00", InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL, 44, 8);
-        addField(body, "tempo", "0 min", InputType.TYPE_CLASS_NUMBER, 44, 12);
-        addFilterSelect(body, "socialità", new String[]{"Nessuna", "Bassa", "Media", "Alta"}, 12);
-        addFilterSelect(body, "difficoltà tecnica", new String[]{"Nessuna", "Bassa", "Media", "Alta"}, 12);
-        addFilterSelect(body, "difficoltà fisica", new String[]{"Nessuna", "Bassa", "Media", "Alta"}, 12);
-        addFilterSelect(body, "caratteristiche di accessibilità",
-            new String[]{"Sedia a rotelle", "Ascensore", "Difficoltà motorie", "Sensibilità sensoriali", "Interprete LIS"}, 12);
-        addFilterSelect(body, "tipo attività", new String[]{"Arte", "Giochi", "Sport", "Natura", "Cultura"}, 12);
-        TextView search = primaryAction("CERCA ATTIVITÀ", () -> navigate("results"));
-        LinearLayout.LayoutParams actionParams = lp(-1, 54);
-        actionParams.topMargin = dp(20);
-        body.addView(search, actionParams);
-        return scroll(body, 24);
+        LinearLayout body = this.column();
+        body.addView((View)this.title("Cosa vuoi fare oggi?"), (ViewGroup.LayoutParams)this.lp(-1, -2));
+        this.addField(body, "costo", "\u20ac 0,00", 8194, 44, 8);
+        this.addField(body, "tempo", "0 min", 2, 44, 12);
+        this.addFilterSlider(body, "socialit\u00e0", 12);
+        this.addFilterSlider(body, "difficolt\u00e0 tecnica", 12);
+        this.addFilterSlider(body, "difficolt\u00e0 fisica", 12);
+        this.addFilterSelect(body, "caratteristiche di accessibilit\u00e0", new String[]{"Sedia a rotelle", "Ascensore", "Difficolt\u00e0 motorie", "Sensibilit\u00e0 sensoriali", "Interprete LIS"}, 12);
+        this.addFilterSelect(body, "tipo attivit\u00e0", new String[]{"Arte", "Giochi", "Sport", "Natura", "Cultura"}, 12);
+        TextView search = this.primaryAction("CERCA ATTIVIT\u00c0", () -> this.navigate("results"));
+        LinearLayout.LayoutParams actionParams = this.lp(-1, 54);
+        actionParams.topMargin = this.dp(20.0f);
+        body.addView((View)search, (ViewGroup.LayoutParams)actionParams);
+        return this.scroll(body, 24);
     }
 
     private void addFilterSelect(LinearLayout parent, String label, String[] choices, int top) {
-        LinearLayout group = selectField(label, choices);
-        LinearLayout.LayoutParams params = lp(-1, -2);
-        params.topMargin = dp(top);
-        parent.addView(group, params);
+        LinearLayout group = this.selectField(label, choices);
+        LinearLayout.LayoutParams params = this.lp(-1, -2);
+        params.topMargin = this.dp(top);
+        parent.addView((View)group, (ViewGroup.LayoutParams)params);
+    }
+
+    private void addFilterSlider(LinearLayout parent, String label, int top) {
+        String[] levels = new String[]{"Nessuna", "Bassa", "Media", "Alta"};
+        LinearLayout group = this.column();
+        LinearLayout heading = this.row();
+        heading.addView((View)this.text(label, 14, INK, true),
+            (ViewGroup.LayoutParams)new LinearLayout.LayoutParams(0, -2, 1.0f));
+        TextView selectedLevel = this.text(levels[2], 13, TEAL, true);
+        heading.addView((View)selectedLevel, (ViewGroup.LayoutParams)this.lp(-2, -2));
+        group.addView((View)heading, (ViewGroup.LayoutParams)this.lp(-1, -2));
+
+        SeekBar slider = new SeekBar(this);
+        slider.setMax(levels.length - 1);
+        slider.setProgress(2);
+        slider.setProgressTintList(android.content.res.ColorStateList.valueOf(TEAL));
+        slider.setThumbTintList(android.content.res.ColorStateList.valueOf(TEAL));
+        slider.setContentDescription(label);
+        slider.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            @Override
+            public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
+                selectedLevel.setText(levels[progress]);
+            }
+
+            @Override
+            public void onStartTrackingTouch(SeekBar seekBar) {
+            }
+
+            @Override
+            public void onStopTrackingTouch(SeekBar seekBar) {
+            }
+        });
+        group.addView((View)slider, (ViewGroup.LayoutParams)this.lp(-1, 32));
+        LinearLayout.LayoutParams params = this.lp(-1, -2);
+        params.topMargin = this.dp(top);
+        parent.addView((View)group, (ViewGroup.LayoutParams)params);
     }
 
     private View resultsPage() {
-        LinearLayout body = column();
-        body.addView(title("Risultati ricerca"), lp(-1, -2));
-        addActivityCard(body, 0, false);
-        addActivityCard(body, 1, false);
-        addActivityCard(body, 2, false);
-        return scroll(body, 24);
+        LinearLayout body = this.column();
+        body.addView((View)this.title("Risultati ricerca"), (ViewGroup.LayoutParams)this.lp(-1, -2));
+        this.addActivityCard(body, 0, false);
+        this.addActivityCard(body, 1, false);
+        this.addActivityCard(body, 2, false);
+        return this.scroll(body, 24);
     }
 
     private void addActivityCard(LinearLayout parent, int index, boolean organizer) {
-        String[] names = {"CERAMICA PER TUTTI", "RECITAZIONE", "TREKKING"};
-        String[] places = {"Vietri sul Mare", "Nocera Inferiore", "Cava de' Tirreni"};
-        String[] prices = {"25 euro", "20 euro", "10 euro"};
-        String[] compatibility = {"Compatibilità 90%", "Compatibilità 85%", "Compatibilità 78%"};
-        String[] dates = {"il 10/11/2026 ore 10:30", "il 10/04/2026 ore 19:00", "il 15/05/2026 ore 08:00"};
-        String[] addresses = {"Vietri sul Mare, via Vittorio II, 84019", "Nocera Inferiore, via Canale, 84014", "Cava de' Tirreni, Monte Castello, 84013"};
-        String[] durations = {"durata: 2 ore", "durata: 5 ore", "durata: 3 ore"};
-        String[] max = {"numero max di partecipanti: 10", "numero max di partecipanti: 20", "numero max di partecipanti: 15"};
-
-        LinearLayout card = column();
-        card.setPadding(dp(10), dp(12), dp(12), dp(12));
-        card.setBackground(shape(WHITE, BORDER, 13));
-        card.setElevation(dp(3));
-        LinearLayout info = row();
-        info.setGravity(Gravity.CENTER_VERTICAL);
-        ImageView image = activityPhoto(index);
-        info.addView(image, lp(92, organizer ? 78 : 74));
-
-        LinearLayout details = column();
-        details.setPadding(dp(10), 0, 0, 0);
-        TextView name = text(names[index], 15, INK, true);
-        details.addView(name, lp(-1, -2));
+        String[] names = new String[]{"CERAMICA PER TUTTI", "RECITAZIONE", "TREKKING"};
+        String[] places = new String[]{"Vietri sul Mare", "Nocera Inferiore", "Cava de' Tirreni"};
+        String[] prices = new String[]{"25 euro", "20 euro", "10 euro"};
+        String[] compatibility = new String[]{"Compatibilit\u00e0 90%", "Compatibilit\u00e0 85%", "Compatibilit\u00e0 78%"};
+        String[] dates = new String[]{"il 10/11/2026 ore 10:30", "il 10/04/2026 ore 19:00", "il 15/05/2026 ore 08:00"};
+        String[] addresses = new String[]{"Vietri sul Mare, via Vittorio II, 84019", "Nocera Inferiore, via Canale, 84014", "Cava de' Tirreni, Monte Castello, 84013"};
+        String[] durations = new String[]{"durata: 2 ore", "durata: 5 ore", "durata: 3 ore"};
+        String[] max = new String[]{"numero max di partecipanti: 10", "numero max di partecipanti: 20", "numero max di partecipanti: 15"};
+        LinearLayout card = this.column();
+        card.setPadding(this.dp(10.0f), this.dp(12.0f), this.dp(12.0f), this.dp(12.0f));
+        card.setBackground((Drawable)this.shape(-1, BORDER, 13.0f));
+        card.setElevation((float)this.dp(3.0f));
+        LinearLayout info = this.row();
+        info.setGravity(16);
+        ImageView image = this.activityPhoto(index);
+        info.addView((View)image, (ViewGroup.LayoutParams)this.lp(92, organizer ? 78 : 74));
+        LinearLayout details = this.column();
+        details.setPadding(this.dp(10.0f), 0, 0, 0);
+        TextView name = this.text(names[index], 15, INK, true);
+        details.addView((View)name, (ViewGroup.LayoutParams)this.lp(-1, -2));
         if (organizer) {
-            details.addView(text(dates[index], 12, INK, false), lp(-1, -2));
-            details.addView(text(addresses[index], 12, INK, false), lp(-1, -2));
-            details.addView(text(durations[index] + "    " + max[index], 11, MUTED, false), lp(-1, -2));
+            details.addView((View)this.text(dates[index], 12, INK, false), (ViewGroup.LayoutParams)this.lp(-1, -2));
+            details.addView((View)this.text(addresses[index], 12, INK, false), (ViewGroup.LayoutParams)this.lp(-1, -2));
+            details.addView((View)this.text(durations[index] + "    " + max[index], 11, MUTED, false), (ViewGroup.LayoutParams)this.lp(-1, -2));
         } else {
-            TextView place = text(places[index], 13, MUTED, false);
-            LinearLayout.LayoutParams placeParams = lp(-1, -2);
-            placeParams.topMargin = dp(4);
-            details.addView(place, placeParams);
-            TextView price = text(prices[index], 16, INK, true);
-            LinearLayout.LayoutParams priceParams = lp(-1, -2);
-            priceParams.topMargin = dp(3);
-            details.addView(price, priceParams);
-            TextView match = text(compatibility[index], 12, TEAL, true);
-            match.setGravity(Gravity.CENTER);
-            match.setBackground(shape(PALE, Color.TRANSPARENT, 8));
-            LinearLayout.LayoutParams matchParams = lp(-1, 30);
-            matchParams.topMargin = dp(5);
-            details.addView(match, matchParams);
+            TextView place = this.text(places[index], 13, MUTED, false);
+            LinearLayout.LayoutParams placeParams = this.lp(-1, -2);
+            placeParams.topMargin = this.dp(4.0f);
+            details.addView((View)place, (ViewGroup.LayoutParams)placeParams);
+            TextView price = this.text(prices[index], 16, INK, true);
+            LinearLayout.LayoutParams priceParams = this.lp(-1, -2);
+            priceParams.topMargin = this.dp(3.0f);
+            details.addView((View)price, (ViewGroup.LayoutParams)priceParams);
+            TextView match = this.text(compatibility[index], 12, TEAL, true);
+            match.setGravity(17);
+            match.setBackground((Drawable)this.shape(PALE, 0, 8.0f));
+            LinearLayout.LayoutParams matchParams = this.lp(-1, 30);
+            matchParams.topMargin = this.dp(5.0f);
+            details.addView((View)match, (ViewGroup.LayoutParams)matchParams);
         }
-        info.addView(details, new LinearLayout.LayoutParams(0, -2, 1));
-        card.addView(info, lp(-1, -2));
-
-        LinearLayout.LayoutParams cardParams = lp(-1, -2);
-        cardParams.bottomMargin = dp(16);
-        parent.addView(card, cardParams);
-        if (!organizer) card.setOnClickListener(view -> navigate("detail"));
-
+        info.addView((View)details, (ViewGroup.LayoutParams)new LinearLayout.LayoutParams(0, -2, 1.0f));
+        card.addView((View)info, (ViewGroup.LayoutParams)this.lp(-1, -2));
+        LinearLayout.LayoutParams cardParams = this.lp(-1, -2);
+        cardParams.bottomMargin = this.dp(16.0f);
+        parent.addView((View)card, (ViewGroup.LayoutParams)cardParams);
+        if (!organizer) {
+            card.setOnClickListener(view -> this.navigate("detail"));
+        }
         if (organizer) {
-            LinearLayout buttons = row();
-            TextView edit = softAction("MODIFICA", () -> navigate("activity-create"));
-            TextView delete = dangerAction("ELIMINA", () -> confirm("Eliminare questa attività?", () -> {
-                parent.removeView(card);
-            }));
-            buttons.addView(edit, new LinearLayout.LayoutParams(0, dp(42), 1));
-            LinearLayout.LayoutParams deleteParams = new LinearLayout.LayoutParams(0, dp(42), 1);
-            deleteParams.leftMargin = dp(10);
-            buttons.addView(delete, deleteParams);
-            LinearLayout.LayoutParams buttonsParams = lp(-1, 42);
-            buttonsParams.topMargin = dp(12);
-            card.addView(buttons, buttonsParams);
+            LinearLayout buttons = this.row();
+            TextView edit = this.softAction("MODIFICA", () -> this.navigate("activity-create"));
+            TextView delete = this.dangerAction("ELIMINA", () -> this.confirm("Eliminare questa attivit\u00e0?", () -> parent.removeView((View)card)));
+            buttons.addView((View)edit, (ViewGroup.LayoutParams)new LinearLayout.LayoutParams(0, this.dp(42.0f), 1.0f));
+            LinearLayout.LayoutParams deleteParams = new LinearLayout.LayoutParams(0, this.dp(42.0f), 1.0f);
+            deleteParams.leftMargin = this.dp(10.0f);
+            buttons.addView((View)delete, (ViewGroup.LayoutParams)deleteParams);
+            LinearLayout.LayoutParams buttonsParams = this.lp(-1, 42);
+            buttonsParams.topMargin = this.dp(12.0f);
+            card.addView((View)buttons, (ViewGroup.LayoutParams)buttonsParams);
         }
     }
 
     private ImageView activityPhoto(int index) {
-        ImageView image = new ImageView(this);
-        int[] resources = {R.drawable.ceramica, R.drawable.teatro, R.drawable.trekking};
+        ImageView image = new ImageView((Context)this);
+        int[] resources = new int[]{R.drawable.ceramica, R.drawable.teatro, R.drawable.trekking};
         image.setImageResource(resources[index]);
         image.setScaleType(ImageView.ScaleType.CENTER_CROP);
-        image.setBackground(shape(FIELD, BORDER, 4));
+        image.setBackground((Drawable)this.shape(FIELD, BORDER, 4.0f));
         image.setClipToOutline(true);
         return image;
     }
 
     private View detailPage() {
-        LinearLayout body = column();
-        body.addView(title("Dettagli Attività"), lp(-1, -2));
-
-        LinearLayout hero = row();
-        ImageView photo = activityPhoto(0);
-        hero.addView(photo, lp(142, 112));
-        LinearLayout summary = column();
-        summary.setPadding(dp(12), dp(10), dp(10), dp(10));
-        summary.setBackground(shape(PALE, BORDER, 12));
-        summary.addView(text("CERAMICA PER TUTTI", 14, INK, true), lp(-1, -2));
-        summary.addView(text("il 10/11/2026 ore 10:30", 12, MUTED, false), lp(-1, -2));
-        summary.addView(text("Vietri sul Mare, via Vittorio II, 84019", 12, MUTED, false), lp(-1, -2));
-        summary.addView(text("durata: 2 ore", 12, MUTED, false), lp(-1, -2));
-        summary.addView(text("numero max partecipanti: 10", 12, MUTED, false), lp(-1, -2));
-        LinearLayout.LayoutParams summaryParams = new LinearLayout.LayoutParams(0, dp(142), 1);
-        summaryParams.leftMargin = dp(10);
-        hero.addView(summary, summaryParams);
-        body.addView(hero, lp(-1, 142));
-
-        TextView descTitle = text("Descrizione attività", 16, INK, true);
-        LinearLayout.LayoutParams descTitleParams = lp(-1, 34);
-        descTitleParams.topMargin = dp(12);
-        body.addView(descTitle, descTitleParams);
-        TextView description = valueBox("Lezione dedicata alla creazione di vasi in stile vietrese", 62);
-        body.addView(description, lp(-1, 68));
-
-        LinearLayout firstRow = row();
-        addPair(firstRow, "Costo", "€ 25,00");
-        addPair(firstRow, "Tipologia attività", "Arte");
-        LinearLayout.LayoutParams pairParams = lp(-1, 68);
-        pairParams.topMargin = dp(12);
-        body.addView(firstRow, pairParams);
-        LinearLayout secondRow = row();
-        addPair(secondRow, "Preferenze di socialità", "Basso");
-        addPair(secondRow, "Numero di prenotazioni", "22");
-        LinearLayout.LayoutParams secondParams = lp(-1, 68);
-        secondParams.topMargin = dp(12);
-        body.addView(secondRow, secondParams);
-        LinearLayout thirdRow = row();
-        addPair(thirdRow, "Difficoltà tecnica", "Nessuna");
-        addPair(thirdRow, "Difficoltà fisica", "Nessuna");
-        LinearLayout.LayoutParams thirdParams = lp(-1, 68);
-        thirdParams.topMargin = dp(12);
-        body.addView(thirdRow, thirdParams);
-        body.addView(labeledValue("Caratteristiche di accessibilità", "Alta", 40), lp(-1, 66));
-
-        TextView book = primaryAction("PRENOTA", () ->
-            new AlertDialog.Builder(this).setMessage("Vuoi prenotare questa attività?")
-                .setNegativeButton("ANNULLA", null)
-                .setPositiveButton("PRENOTA", (dialog, which) -> {
-                    Toast.makeText(this, "Prenotazione confermata", Toast.LENGTH_SHORT).show();
-                    navigate("bookings");
-                }).show());
-        LinearLayout.LayoutParams bookParams = lp(-1, 58);
-        bookParams.topMargin = dp(16);
-        body.addView(book, bookParams);
-        return scroll(body, 22);
+        LinearLayout body = this.column();
+        body.addView((View)this.title("Dettagli Attivit\u00e0"), (ViewGroup.LayoutParams)this.lp(-1, -2));
+        LinearLayout hero = this.row();
+        ImageView photo = this.activityPhoto(0);
+        hero.addView((View)photo, (ViewGroup.LayoutParams)this.lp(142, 112));
+        LinearLayout summary = this.column();
+        summary.setPadding(this.dp(12.0f), this.dp(10.0f), this.dp(10.0f), this.dp(10.0f));
+        summary.setBackground((Drawable)this.shape(PALE, BORDER, 12.0f));
+        summary.addView((View)this.text("CERAMICA PER TUTTI", 14, INK, true), (ViewGroup.LayoutParams)this.lp(-1, -2));
+        summary.addView((View)this.text("il 10/11/2026 ore 10:30", 12, MUTED, false), (ViewGroup.LayoutParams)this.lp(-1, -2));
+        summary.addView((View)this.text("Vietri sul Mare, via Vittorio II, 84019", 12, MUTED, false), (ViewGroup.LayoutParams)this.lp(-1, -2));
+        summary.addView((View)this.text("durata: 2 ore", 12, MUTED, false), (ViewGroup.LayoutParams)this.lp(-1, -2));
+        summary.addView((View)this.text("numero max partecipanti: 10", 12, MUTED, false), (ViewGroup.LayoutParams)this.lp(-1, -2));
+        LinearLayout.LayoutParams summaryParams = new LinearLayout.LayoutParams(0, this.dp(142.0f), 1.0f);
+        summaryParams.leftMargin = this.dp(10.0f);
+        hero.addView((View)summary, (ViewGroup.LayoutParams)summaryParams);
+        body.addView((View)hero, (ViewGroup.LayoutParams)this.lp(-1, 142));
+        TextView descTitle = this.text("Descrizione attivit\u00e0", 16, INK, true);
+        LinearLayout.LayoutParams descTitleParams = this.lp(-1, 34);
+        descTitleParams.topMargin = this.dp(12.0f);
+        body.addView((View)descTitle, (ViewGroup.LayoutParams)descTitleParams);
+        TextView description = this.valueBox("Lezione dedicata alla creazione di vasi in stile vietrese", 62);
+        body.addView((View)description, (ViewGroup.LayoutParams)this.lp(-1, 68));
+        LinearLayout firstRow = this.row();
+        this.addPair(firstRow, "Costo", "\u20ac 25,00");
+        this.addPair(firstRow, "Tipologia attivit\u00e0", "Arte");
+        LinearLayout.LayoutParams pairParams = this.lp(-1, 68);
+        pairParams.topMargin = this.dp(12.0f);
+        body.addView((View)firstRow, (ViewGroup.LayoutParams)pairParams);
+        LinearLayout secondRow = this.row();
+        this.addPair(secondRow, "Preferenze di socialit\u00e0", "Basso");
+        this.addPair(secondRow, "Numero di prenotazioni", "22");
+        LinearLayout.LayoutParams secondParams = this.lp(-1, 68);
+        secondParams.topMargin = this.dp(12.0f);
+        body.addView((View)secondRow, (ViewGroup.LayoutParams)secondParams);
+        LinearLayout thirdRow = this.row();
+        this.addPair(thirdRow, "Difficolt\u00e0 tecnica", "Nessuna");
+        this.addPair(thirdRow, "Difficolt\u00e0 fisica", "Nessuna");
+        LinearLayout.LayoutParams thirdParams = this.lp(-1, 68);
+        thirdParams.topMargin = this.dp(12.0f);
+        body.addView((View)thirdRow, (ViewGroup.LayoutParams)thirdParams);
+        body.addView((View)this.labeledValue("Caratteristiche di accessibilit\u00e0", "Alta", 40), (ViewGroup.LayoutParams)this.lp(-1, 66));
+        TextView book = this.primaryAction("PRENOTA", () -> new AlertDialog.Builder((Context)this).setMessage((CharSequence)"Vuoi prenotare questa attivit\u00e0?").setNegativeButton((CharSequence)"ANNULLA", null).setPositiveButton((CharSequence)"PRENOTA", (dialog, which) -> {
+            Toast.makeText((Context)this, (CharSequence)"Prenotazione confermata", (int)0).show();
+            this.navigate("bookings");
+        }).show());
+        LinearLayout.LayoutParams bookParams = this.lp(-1, 58);
+        bookParams.topMargin = this.dp(16.0f);
+        body.addView((View)book, (ViewGroup.LayoutParams)bookParams);
+        return this.scroll(body, 22);
     }
 
     private void addPair(LinearLayout row, String label, String value) {
-        LinearLayout pair = column();
-        pair.addView(text(label, 13, INK, true), lp(-1, 24));
-        pair.addView(valueBox(value, 42), lp(-1, 42));
-        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, -1, 1);
-        params.rightMargin = dp(10);
-        row.addView(pair, params);
+        LinearLayout pair = this.column();
+        pair.addView((View)this.text(label, 13, INK, true), (ViewGroup.LayoutParams)this.lp(-1, 24));
+        pair.addView((View)this.valueBox(value, 42), (ViewGroup.LayoutParams)this.lp(-1, 42));
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, -1, 1.0f);
+        params.rightMargin = this.dp(10.0f);
+        row.addView((View)pair, (ViewGroup.LayoutParams)params);
     }
 
     private View bookingsPage() {
-        LinearLayout body = column();
-        body.addView(title("Prenotazioni"), lp(-1, -2));
-        for (int i = 0; i < 3; i++) addBookingCard(body, i);
-        return scroll(body, 22);
+        LinearLayout body = this.column();
+        body.addView((View)this.title("Prenotazioni"), (ViewGroup.LayoutParams)this.lp(-1, -2));
+        for (int i = 0; i < 3; ++i) {
+            this.addBookingCard(body, i);
+        }
+        return this.scroll(body, 22);
     }
 
     private void addBookingCard(LinearLayout parent, int index) {
-        String[] names = {"CERAMICA PER TUTTI", "RECITAZIONE", "TREKKING"};
-        String[] dates = {"il 10/11/2026 ore 10:30", "il 10/04/2026 ore 19:00", "il 15/05/2026 ore 08:00"};
-        String[] places = {"Vietri sul Mare, via Vittorio II, 84019", "Nocera Inferiore, via Canale, 84014", "Cava de' Tirreni, Monte Castello, 84013"};
-        String[] durations = {"2 ore", "5 ore", "3 ore"};
-        LinearLayout card = column();
-        card.setPadding(dp(12), dp(12), dp(12), dp(12));
-        card.setBackground(shape(WHITE, BORDER, 12));
-        card.setElevation(dp(3));
-        LinearLayout upper = row();
-        upper.setGravity(Gravity.TOP);
-        upper.addView(activityPhoto(index), lp(92, 80));
-        LinearLayout details = column();
-        details.setPadding(dp(12), 0, 0, 0);
-        details.addView(text(names[index], 14, INK, true), lp(-1, 30));
-        details.addView(text(dates[index], 12, MUTED, false), lp(-1, -2));
-        details.addView(text(places[index], 12, MUTED, false), lp(-1, -2));
-        details.addView(text("durata: " + durations[index], 12, MUTED, false), lp(-1, -2));
-        details.addView(text("numero max di partecipanti: " + (index == 0 ? "10" : index == 1 ? "20" : "15"), 12, MUTED, false), lp(-1, -2));
-        upper.addView(details, new LinearLayout.LayoutParams(0, -2, 1));
-        card.addView(upper, lp(-1, -2));
-
-        LinearLayout buttons = row();
-        TextView remove = dangerAction("ELIMINA", () -> confirm("Vuoi annullare la prenotazione?", () ->
-            Toast.makeText(this, "Prenotazione annullata", Toast.LENGTH_SHORT).show()));
-        TextView group = softAction("GRUPPO", () -> navigate("participants"));
-        buttons.addView(remove, new LinearLayout.LayoutParams(0, dp(42), 1));
-        LinearLayout.LayoutParams groupParams = new LinearLayout.LayoutParams(0, dp(42), 1);
-        groupParams.leftMargin = dp(10);
-        buttons.addView(group, groupParams);
-        LinearLayout.LayoutParams buttonsParams = lp(-1, 42);
-        buttonsParams.topMargin = dp(12);
-        card.addView(buttons, buttonsParams);
-
-        LinearLayout.LayoutParams cardParams = lp(-1, -2);
-        cardParams.bottomMargin = dp(15);
-        parent.addView(card, cardParams);
+        String[] names = new String[]{"CERAMICA PER TUTTI", "RECITAZIONE", "TREKKING"};
+        String[] dates = new String[]{"il 10/11/2026 ore 10:30", "il 10/04/2026 ore 19:00", "il 15/05/2026 ore 08:00"};
+        String[] places = new String[]{"Vietri sul Mare, via Vittorio II, 84019", "Nocera Inferiore, via Canale, 84014", "Cava de' Tirreni, Monte Castello, 84013"};
+        String[] durations = new String[]{"2 ore", "5 ore", "3 ore"};
+        LinearLayout card = this.column();
+        card.setPadding(this.dp(12.0f), this.dp(12.0f), this.dp(12.0f), this.dp(12.0f));
+        card.setBackground((Drawable)this.shape(-1, BORDER, 12.0f));
+        card.setElevation((float)this.dp(3.0f));
+        LinearLayout upper = this.row();
+        upper.setGravity(48);
+        upper.addView((View)this.activityPhoto(index), (ViewGroup.LayoutParams)this.lp(92, 80));
+        LinearLayout details = this.column();
+        details.setPadding(this.dp(12.0f), 0, 0, 0);
+        details.addView((View)this.text(names[index], 14, INK, true), (ViewGroup.LayoutParams)this.lp(-1, 30));
+        details.addView((View)this.text(dates[index], 12, MUTED, false), (ViewGroup.LayoutParams)this.lp(-1, -2));
+        details.addView((View)this.text(places[index], 12, MUTED, false), (ViewGroup.LayoutParams)this.lp(-1, -2));
+        details.addView((View)this.text("durata: " + durations[index], 12, MUTED, false), (ViewGroup.LayoutParams)this.lp(-1, -2));
+        details.addView((View)this.text("numero max di partecipanti: " + (index == 0 ? "10" : (index == 1 ? "20" : "15")), 12, MUTED, false), (ViewGroup.LayoutParams)this.lp(-1, -2));
+        upper.addView((View)details, (ViewGroup.LayoutParams)new LinearLayout.LayoutParams(0, -2, 1.0f));
+        card.addView((View)upper, (ViewGroup.LayoutParams)this.lp(-1, -2));
+        LinearLayout buttons = this.row();
+        TextView remove = this.dangerAction("ELIMINA", () -> this.confirm("Vuoi annullare la prenotazione?", () -> Toast.makeText((Context)this, (CharSequence)"Prenotazione annullata", (int)0).show()));
+        TextView group = this.softAction("GRUPPO", () -> this.navigate("participants"));
+        buttons.addView((View)remove, (ViewGroup.LayoutParams)new LinearLayout.LayoutParams(0, this.dp(42.0f), 1.0f));
+        LinearLayout.LayoutParams groupParams = new LinearLayout.LayoutParams(0, this.dp(42.0f), 1.0f);
+        groupParams.leftMargin = this.dp(10.0f);
+        buttons.addView((View)group, (ViewGroup.LayoutParams)groupParams);
+        LinearLayout.LayoutParams buttonsParams = this.lp(-1, 42);
+        buttonsParams.topMargin = this.dp(12.0f);
+        card.addView((View)buttons, (ViewGroup.LayoutParams)buttonsParams);
+        LinearLayout.LayoutParams cardParams = this.lp(-1, -2);
+        cardParams.bottomMargin = this.dp(15.0f);
+        parent.addView((View)card, (ViewGroup.LayoutParams)cardParams);
     }
 
     private View participantsPage() {
-        LinearLayout body = column();
-        body.addView(title("LISTA DEI PARTECIPANTI"), lp(-1, -2));
-        LinearLayout table = column();
-        table.setBackground(shape(WHITE, BORDER, 4));
-        table.setElevation(dp(3));
-        LinearLayout header = row();
+        LinearLayout body = this.column();
+        body.addView((View)this.title("LISTA DEI PARTECIPANTI"), (ViewGroup.LayoutParams)this.lp(-1, -2));
+        LinearLayout table = this.column();
+        table.setBackground((Drawable)this.shape(-1, BORDER, 4.0f));
+        table.setElevation((float)this.dp(3.0f));
+        LinearLayout header = this.row();
         header.setBackgroundColor(PALE);
-        header.addView(tableCell("NOME", 1, true), new LinearLayout.LayoutParams(0, dp(54), 1));
-        header.addView(tableCell("TELEFONO", 1, true), new LinearLayout.LayoutParams(0, dp(54), 1.4f));
-        header.addView(tableCell("GRADO DI\nAFFIDABILITÀ", 1, true), new LinearLayout.LayoutParams(0, dp(54), 1.2f));
-        table.addView(header);
-        String[][] people = {
-            {"Marco", "3457765231", "8"}, {"Luca", "3986431267", "10"},
-            {"Carlotta", "3326541234", "6"}, {"Gaia", "3234435609", "8"},
-            {"Giovanni", "3314527656", "7"}, {"Sonia", "3457765231", "8"},
-            {"Carlo", "3986431267", "10"}, {"Fabio", "3326541234", "6"},
-            {"Stefano", "3234435609", "8"}
-        };
-        for (int i = 0; i < people.length; i++) {
-            LinearLayout person = row();
-            person.setBackgroundColor(i % 2 == 0 ? WHITE : FIELD);
-            person.addView(tableCell(people[i][0], 1, false), new LinearLayout.LayoutParams(0, dp(48), 1));
-            person.addView(tableCell(people[i][1], 1.4f, false), new LinearLayout.LayoutParams(0, dp(48), 1.4f));
-            person.addView(tableCell(people[i][2], 1.2f, false), new LinearLayout.LayoutParams(0, dp(48), 1.2f));
-            person.setOnClickListener(view -> navigate("report"));
-            table.addView(person);
+        header.addView((View)this.tableCell("NOME", 1.0f, true), (ViewGroup.LayoutParams)new LinearLayout.LayoutParams(0, this.dp(54.0f), 1.0f));
+        header.addView((View)this.tableCell("TELEFONO", 1.0f, true), (ViewGroup.LayoutParams)new LinearLayout.LayoutParams(0, this.dp(54.0f), 1.4f));
+        header.addView((View)this.tableCell("GRADO DI\nAFFIDABILIT\u00c0", 1.0f, true), (ViewGroup.LayoutParams)new LinearLayout.LayoutParams(0, this.dp(54.0f), 1.2f));
+        table.addView((View)header);
+        String[][] people = new String[][]{{"Marco", "3457765231", "8"}, {"Luca", "3986431267", "10"}, {"Carlotta", "3326541234", "6"}, {"Gaia", "3234435609", "8"}, {"Giovanni", "3314527656", "7"}, {"Sonia", "3457765231", "8"}, {"Carlo", "3986431267", "10"}, {"Fabio", "3326541234", "6"}, {"Stefano", "3234435609", "8"}};
+        for (int i = 0; i < people.length; ++i) {
+            LinearLayout person = this.row();
+            person.setBackgroundColor(i % 2 == 0 ? -1 : FIELD);
+            person.addView((View)this.tableCell(people[i][0], 1.0f, false), (ViewGroup.LayoutParams)new LinearLayout.LayoutParams(0, this.dp(48.0f), 1.0f));
+            person.addView((View)this.tableCell(people[i][1], 1.4f, false), (ViewGroup.LayoutParams)new LinearLayout.LayoutParams(0, this.dp(48.0f), 1.4f));
+            person.addView((View)this.tableCell(people[i][2], 1.2f, false), (ViewGroup.LayoutParams)new LinearLayout.LayoutParams(0, this.dp(48.0f), 1.2f));
+            person.setOnClickListener(view -> this.navigate("report"));
+            table.addView((View)person);
         }
-        body.addView(table, lp(-1, -2));
-        TextView report = dangerAction("SEGNALA CLIENTE", () -> navigate("report"));
-        LinearLayout.LayoutParams reportParams = lp(-1, 48);
-        reportParams.topMargin = dp(16);
-        body.addView(report, reportParams);
-        return scroll(body, 22);
+        body.addView((View)table, (ViewGroup.LayoutParams)this.lp(-1, -2));
+        TextView report = this.dangerAction("SEGNALA CLIENTE", () -> this.navigate("report"));
+        LinearLayout.LayoutParams reportParams = this.lp(-1, 48);
+        reportParams.topMargin = this.dp(16.0f);
+        body.addView((View)report, (ViewGroup.LayoutParams)reportParams);
+        return this.scroll(body, 22);
     }
 
     private TextView tableCell(String value, float weight, boolean heading) {
-        TextView cell = text(value, heading ? 12 : 13, heading ? TEAL : INK, heading);
-        cell.setGravity(Gravity.CENTER);
-        cell.setPadding(dp(4), dp(4), dp(4), dp(4));
+        TextView cell = this.text(value, heading ? 12 : 13, heading ? TEAL : INK, heading);
+        cell.setGravity(17);
+        cell.setPadding(this.dp(4.0f), this.dp(4.0f), this.dp(4.0f), this.dp(4.0f));
         return cell;
     }
 
     private View profilePage() {
-        LinearLayout body = column();
-        TextView heading = text("Profilo", 27, INK, true);
-        heading.setGravity(Gravity.CENTER);
-        body.addView(heading, lp(-1, 42));
-
-        TextView avatar = text("♙", 44, Color.BLACK, false);
-        avatar.setGravity(Gravity.CENTER);
-        avatar.setBackground(shape(PALE, BORDER, 40));
-        avatar.setElevation(dp(2));
-        LinearLayout.LayoutParams avatarParams = lp(64, 64);
-        avatarParams.gravity = Gravity.CENTER_HORIZONTAL;
-        avatarParams.bottomMargin = dp(14);
-        body.addView(avatar, avatarParams);
-
-        body.addView(labeledValue("NUMERO", "352 856 1235", 44), lp(-1, 70));
-        LinearLayout surnameLine = row();
-        LinearLayout surname = column();
-        surname.addView(text("COGNOME", 14, INK, true), lp(-1, 24));
-        surname.addView(valueBox("DE FILIPPO", 42), lp(-1, 42));
-        surnameLine.addView(surname, new LinearLayout.LayoutParams(0, -2, 1.2f));
-        TextView manage = primaryAction("GESTIONE ATTIVITÀ", () -> navigate("organizer"));
-        LinearLayout.LayoutParams manageParams = new LinearLayout.LayoutParams(0, dp(42), 1);
-        manageParams.leftMargin = dp(8);
-        surnameLine.addView(manage, manageParams);
-        LinearLayout.LayoutParams surnameParams = lp(-1, 70);
-        surnameParams.topMargin = dp(8);
-        body.addView(surnameLine, surnameParams);
-        LinearLayout nameRow = labeledValue("NOME", "MARCO", 42);
-        LinearLayout.LayoutParams nameParams = lp(-1, 70);
-        nameParams.topMargin = dp(8);
-        body.addView(nameRow, nameParams);
-        LinearLayout emailRow = labeledValue("E-MAIL", "marco@gmail.com", 44);
-        LinearLayout.LayoutParams emailParams = lp(-1, 70);
-        emailParams.topMargin = dp(8);
-        body.addView(emailRow, emailParams);
-
-        addProfileAction(body, "MODIFICA PROFILO", PALE, TEAL, () -> navigate("profile-edit"));
-        addProfileAction(body, "ELIMINA PROFILO", WHITE, RED, () -> confirm("Eliminare il profilo?", this::showLogin));
-        addProfileAction(body, "LOGOUT", WHITE, MUTED, this::showLogin);
-        addProfileAction(body, "RICHIESTA ORGANIZZATORE", PALE, TEAL, () -> navigate("organizer-request"));
-        return scroll(body, 22);
+        LinearLayout body = this.column();
+        TextView heading = this.text("Profilo", 27, INK, true);
+        heading.setGravity(17);
+        body.addView((View)heading, (ViewGroup.LayoutParams)this.lp(-1, 42));
+        TextView avatar = this.text("\u2659", 44, -16777216, false);
+        avatar.setGravity(17);
+        avatar.setBackground((Drawable)this.shape(PALE, BORDER, 40.0f));
+        avatar.setElevation((float)this.dp(2.0f));
+        LinearLayout.LayoutParams avatarParams = this.lp(64, 64);
+        avatarParams.gravity = 1;
+        avatarParams.bottomMargin = this.dp(14.0f);
+        body.addView((View)avatar, (ViewGroup.LayoutParams)avatarParams);
+        body.addView((View)this.labeledValue("NUMERO", "352 856 1235", 44), (ViewGroup.LayoutParams)this.lp(-1, 70));
+        LinearLayout surnameLine = this.row();
+        LinearLayout surname = this.column();
+        surname.addView((View)this.text("COGNOME", 14, INK, true), (ViewGroup.LayoutParams)this.lp(-1, 24));
+        surname.addView((View)this.valueBox("DE FILIPPO", 42), (ViewGroup.LayoutParams)this.lp(-1, 42));
+        surnameLine.addView((View)surname, (ViewGroup.LayoutParams)new LinearLayout.LayoutParams(0, -2, 1.2f));
+        TextView manage = this.primaryAction("GESTIONE ATTIVIT\u00c0", () -> this.navigate("organizer"));
+        LinearLayout.LayoutParams manageParams = new LinearLayout.LayoutParams(0, this.dp(42.0f), 1.0f);
+        manageParams.leftMargin = this.dp(8.0f);
+        surnameLine.addView((View)manage, (ViewGroup.LayoutParams)manageParams);
+        LinearLayout.LayoutParams surnameParams = this.lp(-1, 70);
+        surnameParams.topMargin = this.dp(8.0f);
+        body.addView((View)surnameLine, (ViewGroup.LayoutParams)surnameParams);
+        LinearLayout nameRow = this.labeledValue("NOME", "MARCO", 42);
+        LinearLayout.LayoutParams nameParams = this.lp(-1, 70);
+        nameParams.topMargin = this.dp(8.0f);
+        body.addView((View)nameRow, (ViewGroup.LayoutParams)nameParams);
+        LinearLayout emailRow = this.labeledValue("E-MAIL", "marco@gmail.com", 44);
+        LinearLayout.LayoutParams emailParams = this.lp(-1, 70);
+        emailParams.topMargin = this.dp(8.0f);
+        body.addView((View)emailRow, (ViewGroup.LayoutParams)emailParams);
+        this.addProfileAction(body, "MODIFICA PROFILO", PALE, TEAL, () -> this.navigate("profile-edit"));
+        this.addProfileAction(body, "ELIMINA PROFILO", -1, RED, () -> this.confirm("Eliminare il profilo?", this::showLogin));
+        this.addProfileAction(body, "LOGOUT", -1, MUTED, this::showLogin);
+        this.addProfileAction(body, "RICHIESTA ORGANIZZATORE", PALE, TEAL, () -> this.navigate("organizer-request"));
+        return this.scroll(body, 22);
     }
 
     private void addProfileAction(LinearLayout body, String label, int fill, int color, Runnable run) {
-        TextView action = action(label, fill, color, BORDER, run);
-        LinearLayout.LayoutParams params = lp(-1, 50);
-        params.topMargin = dp(8);
-        body.addView(action, params);
+        TextView action = this.action(label, fill, color, BORDER, run);
+        LinearLayout.LayoutParams params = this.lp(-1, 50);
+        params.topMargin = this.dp(8.0f);
+        body.addView((View)action, (ViewGroup.LayoutParams)params);
     }
 
     private View profileEditPage() {
-        LinearLayout body = column();
-        body.addView(title("Modifica profilo"), lp(-1, -2));
-        addField(body, "Nome", "Marco", InputType.TYPE_CLASS_TEXT, 44, 8);
-        addField(body, "Cognome", "De Filippo", InputType.TYPE_CLASS_TEXT, 44, 12);
-        addField(body, "E-mail", "marco@gmail.com", InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS, 44, 12);
-        addField(body, "Telefono", "352 856 1235", InputType.TYPE_CLASS_PHONE, 44, 12);
-        TextView save = primaryAction("CONFERMA", () -> {
-            Toast.makeText(this, "Profilo aggiornato", Toast.LENGTH_SHORT).show();
-            openApp("profile", false);
+        LinearLayout body = this.column();
+        body.addView((View)this.title("Modifica profilo"), (ViewGroup.LayoutParams)this.lp(-1, -2));
+        this.addField(body, "Nome", "Marco", 1, 44, 8);
+        this.addField(body, "Cognome", "De Filippo", 1, 44, 12);
+        this.addField(body, "E-mail", "marco@gmail.com", 32, 44, 12);
+        this.addField(body, "Telefono", "352 856 1235", 3, 44, 12);
+        TextView save = this.primaryAction("CONFERMA", () -> {
+            Toast.makeText((Context)this, (CharSequence)"Profilo aggiornato", (int)0).show();
+            this.openApp("profile", false);
         });
-        LinearLayout.LayoutParams saveParams = lp(-1, 54);
-        saveParams.topMargin = dp(20);
-        body.addView(save, saveParams);
-        return scroll(body, 22);
+        LinearLayout.LayoutParams saveParams = this.lp(-1, 54);
+        saveParams.topMargin = this.dp(20.0f);
+        body.addView((View)save, (ViewGroup.LayoutParams)saveParams);
+        return this.scroll(body, 22);
     }
 
     private View organizerRequestPage() {
-        LinearLayout body = column();
-        body.addView(title("Richiesta Riconoscimento Organizzatore"), lp(-1, -2));
-        addField(body, "Nome dell'attività", "Scrivi qui", InputType.TYPE_CLASS_TEXT, 46, 8);
-        addField(body, "Tipologia attività", "Scrivi qui", InputType.TYPE_CLASS_TEXT, 46, 12);
-        addField(body, "Indirizzo", "es.: Via Roma 13, Roma (RM)", InputType.TYPE_CLASS_TEXT, 46, 12);
-        addField(body, "Partita IVA", "Scrivi qui", InputType.TYPE_CLASS_TEXT, 46, 12);
-        addField(body, "Descrizione attività", "Scrivi qui", InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE, 110, 12);
-        addField(body, "Documento esercizio commerciale", "📎  aggiungi qui", InputType.TYPE_CLASS_TEXT, 46, 12);
-        TextView send = primaryAction("INVIA", () ->
-            Toast.makeText(this, "Richiesta inviata", Toast.LENGTH_SHORT).show());
-        LinearLayout.LayoutParams sendParams = lp(-1, 54);
-        sendParams.topMargin = dp(16);
-        body.addView(send, sendParams);
-        return scroll(body, 22);
+        LinearLayout body = this.column();
+        body.addView((View)this.title("Richiesta Riconoscimento Organizzatore"), (ViewGroup.LayoutParams)this.lp(-1, -2));
+        this.addField(body, "Nome dell'attivit\u00e0", "Scrivi qui", 1, 46, 8);
+        this.addField(body, "Tipologia attivit\u00e0", "Scrivi qui", 1, 46, 12);
+        this.addField(body, "Indirizzo", "es.: Via Roma 13, Roma (RM)", 1, 46, 12);
+        this.addField(body, "Partita IVA", "Scrivi qui", 1, 46, 12);
+        this.addField(body, "Descrizione attivit\u00e0", "Scrivi qui", 131073, 110, 12);
+        this.addField(body, "Documento esercizio commerciale", "\ud83d\udcce  aggiungi qui", 1, 46, 12);
+        TextView send = this.primaryAction("INVIA", () -> Toast.makeText((Context)this, (CharSequence)"Richiesta inviata", (int)0).show());
+        LinearLayout.LayoutParams sendParams = this.lp(-1, 54);
+        sendParams.topMargin = this.dp(16.0f);
+        body.addView((View)send, (ViewGroup.LayoutParams)sendParams);
+        return this.scroll(body, 22);
     }
 
     private View organizerPage() {
-        LinearLayout body = column();
-        body.addView(title("Gestione attività"), lp(-1, -2));
-        TextView add = primaryAction("INSERISCI", () -> navigate("activity-create"));
-        body.addView(add, lp(-1, 50));
-        for (int i = 0; i < 3; i++) addActivityCard(body, i, true);
-        return scroll(body, 22);
+        LinearLayout body = this.column();
+        body.addView((View)this.title("Gestione attivit\u00e0"), (ViewGroup.LayoutParams)this.lp(-1, -2));
+        TextView add = this.primaryAction("INSERISCI", () -> this.navigate("activity-create"));
+        body.addView((View)add, (ViewGroup.LayoutParams)this.lp(-1, 50));
+        for (int i = 0; i < 3; ++i) {
+            this.addActivityCard(body, i, true);
+        }
+        return this.scroll(body, 22);
     }
 
     private View activityCreatePage() {
-        LinearLayout body = column();
-        body.addView(title("Inserisci attività"), lp(-1, -2));
-        LinearLayout photoLine = row();
-        LinearLayout titleGroup = column();
-        titleGroup.addView(text("titolo dell'attività", 14, INK, true), lp(-1, -2));
-        EditText activityTitle = input("Scrivi qui", InputType.TYPE_CLASS_TEXT, 52);
-        LinearLayout.LayoutParams activityTitleParams = lp(-1, 52);
-        activityTitleParams.topMargin = dp(6);
-        titleGroup.addView(activityTitle, activityTitleParams);
-        photoLine.addView(titleGroup, new LinearLayout.LayoutParams(0, -2, 1));
-        TextView photo = text("📎\n📷", 22, MUTED, false);
-        photo.setGravity(Gravity.CENTER);
-        photo.setBackground(shape(FIELD, BORDER, 8));
-        LinearLayout.LayoutParams photoParams = lp(72, 76);
-        photoParams.leftMargin = dp(10);
-        photoLine.addView(photo, photoParams);
-        photoLine.setOnClickListener(view ->
-            Toast.makeText(this, "Seleziona una foto dell'attività", Toast.LENGTH_SHORT).show());
-        body.addView(photoLine, lp(-1, -2));
-
-        LinearLayout.LayoutParams pair1 = lp(-1, -2);
-        pair1.topMargin = dp(8);
-        body.addView(fieldPair("costo", "€ 0,00", InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL,
-            "durata", "0 min", InputType.TYPE_CLASS_NUMBER), pair1);
-        LinearLayout.LayoutParams pair2 = lp(-1, -2);
-        pair2.topMargin = dp(8);
-        body.addView(fieldPair("data & ora", "01/01/2026", InputType.TYPE_CLASS_DATETIME,
-            "ora", "00:00", InputType.TYPE_CLASS_DATETIME), pair2);
-        LinearLayout.LayoutParams pair3 = lp(-1, -2);
-        pair3.topMargin = dp(8);
-        body.addView(fieldPair("numero max partecipanti", "Numero da 0 a 100", InputType.TYPE_CLASS_NUMBER,
-            "difficoltà fisica", "Scegli", InputType.TYPE_CLASS_TEXT), pair3);
-        LinearLayout.LayoutParams accessParams = lp(-1, -2);
-        accessParams.topMargin = dp(8);
-        body.addView(selectField("caratteristiche di accessibilità",
-            new String[]{"Sedia a rotelle", "Ascensore", "Difficoltà motorie", "Sensibilità sensoriali", "Interprete LIS"}, 32), accessParams);
-
-        LinearLayout categories = row();
-        categories.addView(selectField("preferenze di socialità",
-            new String[]{"Nessuna", "Bassa", "Media", "Alta"}, 32), new LinearLayout.LayoutParams(0, -2, 1));
-        LinearLayout.LayoutParams categoryParams = new LinearLayout.LayoutParams(0, -2, 1);
-        categoryParams.leftMargin = dp(8);
-        categories.addView(selectField("tipologia attività",
-            new String[]{"Arte", "Giochi", "Sport", "Natura", "Cultura"}, 32), categoryParams);
-        LinearLayout.LayoutParams technicalParams = new LinearLayout.LayoutParams(0, -2, 1);
-        technicalParams.leftMargin = dp(8);
-        categories.addView(selectField("difficoltà tecnica",
-            new String[]{"Nessuna", "Bassa", "Media", "Alta"}, 32), technicalParams);
-        LinearLayout.LayoutParams categoriesParams = lp(-1, -2);
-        categoriesParams.topMargin = dp(8);
-        body.addView(categories, categoriesParams);
-        addCompactField(body, "descrizione attività", "Scrivi qui",
-            InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE, 60, 8);
-        addCompactField(body, "luogo", "es.: Via Roma 13, Roma (RM)", InputType.TYPE_CLASS_TEXT, 32, 8);
-        TextView publish = primaryAction("CONFERMA", () -> {
-            Toast.makeText(this, "Attività pubblicata", Toast.LENGTH_SHORT).show();
-            openApp("organizer", false);
+        LinearLayout body = this.column();
+        body.addView((View)this.title("Inserisci attivit\u00e0"), (ViewGroup.LayoutParams)this.lp(-1, -2));
+        LinearLayout photoLine = this.row();
+        LinearLayout titleGroup = this.column();
+        titleGroup.addView((View)this.text("titolo dell'attivit\u00e0", 14, INK, true), (ViewGroup.LayoutParams)this.lp(-1, -2));
+        EditText activityTitle = this.input("Scrivi qui", 1, 52);
+        LinearLayout.LayoutParams activityTitleParams = this.lp(-1, 52);
+        activityTitleParams.topMargin = this.dp(6.0f);
+        titleGroup.addView((View)activityTitle, (ViewGroup.LayoutParams)activityTitleParams);
+        photoLine.addView((View)titleGroup, (ViewGroup.LayoutParams)new LinearLayout.LayoutParams(0, -2, 1.0f));
+        TextView photo = this.text("\ud83d\udcce\n\ud83d\udcf7", 22, MUTED, false);
+        photo.setGravity(17);
+        photo.setBackground((Drawable)this.shape(FIELD, BORDER, 8.0f));
+        LinearLayout.LayoutParams photoParams = this.lp(72, 76);
+        photoParams.leftMargin = this.dp(10.0f);
+        photoLine.addView((View)photo, (ViewGroup.LayoutParams)photoParams);
+        photoLine.setOnClickListener(view -> Toast.makeText((Context)this, (CharSequence)"Seleziona una foto dell'attivit\u00e0", (int)0).show());
+        body.addView((View)photoLine, (ViewGroup.LayoutParams)this.lp(-1, -2));
+        LinearLayout.LayoutParams pair1 = this.lp(-1, -2);
+        pair1.topMargin = this.dp(8.0f);
+        body.addView((View)this.fieldPair("costo", "\u20ac 0,00", 8194, "durata", "0 min", 2), (ViewGroup.LayoutParams)pair1);
+        LinearLayout.LayoutParams pair2 = this.lp(-1, -2);
+        pair2.topMargin = this.dp(8.0f);
+        body.addView((View)this.fieldPair("data & ora", "01/01/2026", 4, "ora", "00:00", 4), (ViewGroup.LayoutParams)pair2);
+        LinearLayout.LayoutParams pair3 = this.lp(-1, -2);
+        pair3.topMargin = this.dp(8.0f);
+        body.addView((View)this.fieldPair("numero max partecipanti", "Numero da 0 a 100", 2, "difficolt\u00e0 fisica", "Scegli", 1), (ViewGroup.LayoutParams)pair3);
+        LinearLayout.LayoutParams accessParams = this.lp(-1, -2);
+        accessParams.topMargin = this.dp(8.0f);
+        body.addView((View)this.selectField("caratteristiche di accessibilit\u00e0", new String[]{"Sedia a rotelle", "Ascensore", "Difficolt\u00e0 motorie", "Sensibilit\u00e0 sensoriali", "Interprete LIS"}, 32), (ViewGroup.LayoutParams)accessParams);
+        LinearLayout categories = this.row();
+        categories.addView((View)this.selectField("preferenze di socialit\u00e0", new String[]{"Nessuna", "Bassa", "Media", "Alta"}, 32), (ViewGroup.LayoutParams)new LinearLayout.LayoutParams(0, -2, 1.0f));
+        LinearLayout.LayoutParams categoryParams = new LinearLayout.LayoutParams(0, -2, 1.0f);
+        categoryParams.leftMargin = this.dp(8.0f);
+        categories.addView((View)this.selectField("tipologia attivit\u00e0", new String[]{"Arte", "Giochi", "Sport", "Natura", "Cultura"}, 32), (ViewGroup.LayoutParams)categoryParams);
+        LinearLayout.LayoutParams technicalParams = new LinearLayout.LayoutParams(0, -2, 1.0f);
+        technicalParams.leftMargin = this.dp(8.0f);
+        categories.addView((View)this.selectField("difficolt\u00e0 tecnica", new String[]{"Nessuna", "Bassa", "Media", "Alta"}, 32), (ViewGroup.LayoutParams)technicalParams);
+        LinearLayout.LayoutParams categoriesParams = this.lp(-1, -2);
+        categoriesParams.topMargin = this.dp(8.0f);
+        body.addView((View)categories, (ViewGroup.LayoutParams)categoriesParams);
+        this.addCompactField(body, "descrizione attivit\u00e0", "Scrivi qui", 131073, 60, 8);
+        this.addCompactField(body, "luogo", "es.: Via Roma 13, Roma (RM)", 1, 32, 8);
+        TextView publish = this.primaryAction("CONFERMA", () -> {
+            Toast.makeText((Context)this, (CharSequence)"Attivit\u00e0 pubblicata", (int)0).show();
+            this.openApp("organizer", false);
         });
-        LinearLayout.LayoutParams publishParams = lp(-1, 54);
-        publishParams.topMargin = dp(12);
-        body.addView(publish, publishParams);
-        return scroll(body, 22);
+        LinearLayout.LayoutParams publishParams = this.lp(-1, 54);
+        publishParams.topMargin = this.dp(12.0f);
+        body.addView((View)publish, (ViewGroup.LayoutParams)publishParams);
+        return this.scroll(body, 22);
     }
 
-    private LinearLayout fieldPair(String label1, String hint1, int type1,
-                                   String label2, String hint2, int type2) {
-        LinearLayout pair = row();
-        LinearLayout first = compactField(label1, hint1, typeFor(type1), 32);
-        LinearLayout second = compactField(label2, hint2, typeFor(type2), 32);
-        pair.addView(first, new LinearLayout.LayoutParams(0, -2, 1));
-        LinearLayout.LayoutParams secondParams = new LinearLayout.LayoutParams(0, -2, 1);
-        secondParams.leftMargin = dp(10);
-        pair.addView(second, secondParams);
+    private LinearLayout fieldPair(String label1, String hint1, int type1, String label2, String hint2, int type2) {
+        LinearLayout pair = this.row();
+        LinearLayout first = this.compactField(label1, hint1, this.typeFor(type1), 32);
+        LinearLayout second = this.compactField(label2, hint2, this.typeFor(type2), 32);
+        pair.addView((View)first, (ViewGroup.LayoutParams)new LinearLayout.LayoutParams(0, -2, 1.0f));
+        LinearLayout.LayoutParams secondParams = new LinearLayout.LayoutParams(0, -2, 1.0f);
+        secondParams.leftMargin = this.dp(10.0f);
+        pair.addView((View)second, (ViewGroup.LayoutParams)secondParams);
         return pair;
     }
 
     private LinearLayout compactField(String label, String hint, int inputType, int height) {
-        LinearLayout group = column();
-        group.addView(text(label, 14, INK, true), lp(-1, -2));
-        EditText editText = input(hint, inputType, height);
-        LinearLayout.LayoutParams fieldParams = lp(-1, height);
-        fieldParams.topMargin = dp(6);
-        group.addView(editText, fieldParams);
+        LinearLayout group = this.column();
+        group.addView((View)this.text(label, 14, INK, true), (ViewGroup.LayoutParams)this.lp(-1, -2));
+        EditText editText = this.input(hint, inputType, height);
+        LinearLayout.LayoutParams fieldParams = this.lp(-1, height);
+        fieldParams.topMargin = this.dp(6.0f);
+        group.addView((View)editText, (ViewGroup.LayoutParams)fieldParams);
         return group;
     }
 
     private void addCompactField(LinearLayout parent, String label, String hint, int type, int height, int top) {
-        LinearLayout group = compactField(label, hint, typeFor(type), height);
-        LinearLayout.LayoutParams params = lp(-1, -2);
-        params.topMargin = dp(top);
-        parent.addView(group, params);
+        LinearLayout group = this.compactField(label, hint, this.typeFor(type), height);
+        LinearLayout.LayoutParams params = this.lp(-1, -2);
+        params.topMargin = this.dp(top);
+        parent.addView((View)group, (ViewGroup.LayoutParams)params);
     }
 
     private View reportPage() {
-        LinearLayout body = column();
-        body.addView(title("Segnalazione Cliente"), lp(-1, -2));
-        addField(body, "Titolo attività", "Ceramica per tutti", InputType.TYPE_CLASS_TEXT, 44, 8);
-        addField(body, "Nome e cognome del cliente da segnalare", "Marco Rossi", InputType.TYPE_CLASS_TEXT, 44, 12);
-        addField(body, "Grado di comportamento", "Media", InputType.TYPE_CLASS_TEXT, 44, 12);
-        addField(body, "Descrizione del comportamento", "Descrivi cosa è successo", InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE, 132, 12);
-        TextView send = primaryAction("SEGNALA", () ->
-            new AlertDialog.Builder(this).setMessage("Inviare la segnalazione?")
-                .setNegativeButton("ANNULLA", null)
-                .setPositiveButton("SEGNALA", (dialog, which) -> {
-                    Toast.makeText(this, "Segnalazione inviata", Toast.LENGTH_SHORT).show();
-                    openApp("bookings", false);
-                }).show());
-        LinearLayout.LayoutParams sendParams = lp(-1, 54);
-        sendParams.topMargin = dp(18);
-        body.addView(send, sendParams);
-        return scroll(body, 22);
+        LinearLayout body = this.column();
+        body.addView((View)this.title("Segnalazione Cliente"), (ViewGroup.LayoutParams)this.lp(-1, -2));
+        this.addField(body, "Titolo attivit\u00e0", "Ceramica per tutti", 1, 44, 8);
+        this.addField(body, "Nome e cognome del cliente da segnalare", "Marco Rossi", 1, 44, 12);
+        this.addField(body, "Grado di comportamento", "Media", 1, 44, 12);
+        this.addField(body, "Descrizione del comportamento", "Descrivi cosa \u00e8 successo", 131073, 132, 12);
+        TextView send = this.primaryAction("SEGNALA", () -> new AlertDialog.Builder((Context)this).setMessage((CharSequence)"Inviare la segnalazione?").setNegativeButton((CharSequence)"ANNULLA", null).setPositiveButton((CharSequence)"SEGNALA", (dialog, which) -> {
+            Toast.makeText((Context)this, (CharSequence)"Segnalazione inviata", (int)0).show();
+            this.openApp("bookings", false);
+        }).show());
+        LinearLayout.LayoutParams sendParams = this.lp(-1, 54);
+        sendParams.topMargin = this.dp(18.0f);
+        body.addView((View)send, (ViewGroup.LayoutParams)sendParams);
+        return this.scroll(body, 22);
     }
 
     private void confirm(String message, Runnable confirmed) {
-        new AlertDialog.Builder(this).setMessage(message)
-            .setNegativeButton("ANNULLA", null)
-            .setPositiveButton("CONFERMA", (dialog, which) -> confirmed.run())
-            .show();
+        new AlertDialog.Builder((Context)this).setMessage((CharSequence)message).setNegativeButton((CharSequence)"ANNULLA", null).setPositiveButton((CharSequence)"CONFERMA", (dialog, which) -> confirmed.run()).show();
     }
 
-    @Override
     public void onBackPressed() {
-        if (!history.isEmpty()) {
-            showContent(history.pop());
-        } else if (currentScreen.equals("registration")) {
-            showLogin();
-        } else if (!currentScreen.equals("home") && !currentScreen.equals("login")) {
-            showContent("home");
-        } else if (currentScreen.equals("login")) {
+        if (!this.history.isEmpty()) {
+            this.showContent(this.history.pop());
+        } else if (this.currentScreen.equals("registration")) {
+            this.showLogin();
+        } else if (!this.currentScreen.equals("home") && !this.currentScreen.equals("login")) {
+            this.showContent("home");
+        } else if (this.currentScreen.equals("login")) {
             super.onBackPressed();
         } else {
-            showLogin();
+            this.showLogin();
         }
     }
 }
